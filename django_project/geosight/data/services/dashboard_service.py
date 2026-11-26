@@ -724,7 +724,7 @@ def create_dashboard_from_payload(  # noqa: DOC501,DOC503
                 data, user=user, files=files, is_create=True
             )
             if origin:
-                dashboard.clone_story_bookmarks_from(origin)
+                dashboard.clone_stories_from(origin)
             dashboard.increase_version()
             return DashboardCreateResult(dashboard=dashboard)
     except Exception:
