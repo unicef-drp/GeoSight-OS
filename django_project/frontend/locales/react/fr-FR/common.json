@@ -67,7 +67,8 @@
       "indicator": "Ajouter un indicateur",
       "indicatorLayer": "Ajouter une couche d'indicateur",
       "relatedTable": "Ajouter une table associée",
-      "widget": "Ajouter un widget"
+      "widget": "Ajouter un widget",
+      "storyPage": "Ajouter une page de récit"
     },
     "basemaps": "Fonds de carte",
     "cancel": "Annuler",
@@ -100,7 +101,25 @@
       "transparencyOfIndicatorLayers": "Transparence des couches d'indicateurs",
       "truncateLongIndicatorLayerName": "Tronquer les noms longs de couches d'indicateurs",
       "urlShortcode": "Code court de l'URL",
-      "urlShortcodeDescription": "URL du projet au format slug. Les espaces sont automatiquement remplacés par \"-\" et le texte est converti en minuscules.\nSi le champ est vide, elle est générée à partir du nom."
+      "urlShortcodeDescription": "URL du projet au format slug. Les espaces sont automatiquement remplacés par \"-\" et le texte est converti en minuscules.\nSi le champ est vide, elle est générée à partir du nom.",
+      "hideBothTabs": "Masquer les deux onglets",
+      "storyMap": {
+        "enable": "Afficher la carte narrative dans le projet",
+        "addPage": "Ajouter une page de récit",
+        "editPage": "Modifier {{name}}",
+        "page": "page de récit",
+        "title": "Titre",
+        "description": "Description",
+        "loading": "Chargement…",
+        "thumbnail": "Miniature",
+        "bookmark": "Signet spatial",
+        "noBookmarkSelected": "Aucun signet sélectionné",
+        "noBookmarksHelp": "Enregistrez d'abord le projet, puis créez des signets sur la carte pour les lier aux pages du récit.",
+        "visibleInStory": "Visible dans le récit",
+        "apply": "Appliquer",
+        "bookmarkName": "Signet : {{name}}",
+        "noBookmark": "Aucun signet"
+      }
     },
     "data": "DONNÉES",
     "dataBrowser": "Explorateur de données",
@@ -277,6 +296,18 @@
       "position": "{{current}} sur {{total}}",
       "expand": "Ouvrir les contrôles temporels",
       "collapse": "Fermer les contrôles temporels"
+    },
+    "storyMap": {
+      "tab": "Récit",
+      "toolbarTitle": "Carte narrative",
+      "empty": "Ce récit n'a pas encore de pages.",
+      "waitingForData": "Chargement des données de la carte…",
+      "pageFallbackTitle": "Page {{number}}",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "play": "Lire le récit",
+      "pause": "Mettre le récit en pause",
+      "counter": "{{current}} / {{total}}"
     }
   },
   "featured": "Mis en avant",
