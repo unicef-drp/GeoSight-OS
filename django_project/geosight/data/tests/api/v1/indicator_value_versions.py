@@ -27,8 +27,6 @@ from geosight.georepo.tests.model_factories.reference_layer import (
 from geosight.permission.models.factory import PERMISSIONS
 from geosight.permission.tests._base import BasePermissionTest
 
-LIST_SORT = 'concept_uuid,-date,-entity_start_date,-id'
-
 
 class IndicatorValueVersionsApiTest(BasePermissionTest.TestCase):
     """Latest value per place when a place has several boundary versions.
@@ -205,42 +203,41 @@ class IndicatorValueVersionsApiTest(BasePermissionTest.TestCase):
             'aggregate_methods=sum&latest_value_by=name', 400
         )
 
-    def test_list_distinct_concept_uuid(self):
-        """The map request: one latest row per place."""
-        values = self._list(
-            f'admin_level=0&distinct=concept_uuid&sort={LIST_SORT}'
-        )
-        self.assertEqual(
-            values, {'DOM_V2': 120, 'HTI_V1': 50, 'KEN_V2': 10}
-        )
-        values = self._list(
-            f'admin_level=0&distinct=concept_uuid&sort={LIST_SORT}'
-            f'&date__lte=2025-12-31'
-        )
-        self.assertEqual(
-            values, {'DOM_V1': 100, 'HTI_V1': 50, 'KEN_V2': 10}
-        )
-        values = self._list(
-            f'admin_level=1&distinct=concept_uuid&sort={LIST_SORT}'
-        )
-        self.assertEqual(values, {'DOM_0001_V2': 12})
+    def test_indicator_list_version_fields(self):
+        """The map request returns what the dashboard needs per version.
 
-    def test_indicator_list_distinct_concept_uuid(self):
-        """Same request on the indicator data endpoint used by the map."""
+        The dashboard keeps the latest row of each ucode, then one row per
+        concept uuid: the newest date, then the later entity start date,
+        then the higher id.
+        """
         url = (
             f"{reverse('indicator_data-list', args=[self.indicator.id])}"
-            f"?page_size=100&admin_level=0&distinct=concept_uuid"
-            f"&sort={LIST_SORT}"
+            f"?page_size=100&admin_level=0&distinct=geom_id"
+            f"&sort=geom_id,-date"
+            f"&fields=geometry_code,value,concept_uuid,date,"
+            f"entity_start_date,id"
             f"&country_concept_uuid__in=concept-dom,concept-hti,concept-ken"
         )
         response = self.assertRequestGetView(url, 200, user=self.admin)
-        values = {
-            row['geometry_code']: row['value']
-            for row in response.json()['results']
+        rows = {
+            row['geometry_code']: row for row in response.json()['results']
         }
         self.assertEqual(
-            values, {'DOM_V2': 120, 'HTI_V1': 50, 'KEN_V2': 10}
+            sorted(rows.keys()),
+            ['DOM_V1', 'DOM_V2', 'HTI_V1', 'KEN_V1', 'KEN_V2']
         )
+        self.assertEqual(rows['DOM_V1']['concept_uuid'], 'concept-dom')
+        self.assertEqual(rows['DOM_V2']['concept_uuid'], 'concept-dom')
+        self.assertLess(
+            rows['DOM_V1']['entity_start_date'],
+            rows['DOM_V2']['entity_start_date']
+        )
+        # Same date and same start date: the later stored row wins
+        self.assertEqual(
+            rows['KEN_V1']['entity_start_date'],
+            rows['KEN_V2']['entity_start_date']
+        )
+        self.assertLess(rows['KEN_V1']['id'], rows['KEN_V2']['id'])
 
     def test_history_is_kept(self):
         """All stored rows stay available."""
