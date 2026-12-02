@@ -19,7 +19,8 @@ import { renderPopup, renderTemplateContent } from "../../utils/Popup";
 import { fetchingData } from "../../../../../Requests";
 import { updateContextData } from "../../../../../utils/dataContext";
 import { extractCode } from "../../../../../utils/georepo";
-import { capitalize } from "../../../../../utils/main";
+import i18n from "i18next";
+import { capitalize, escapeHtml } from "../../../../../utils/main";
 import { Session } from "../../../../../utils/Sessions";
 import { RelatedTableLayerType } from "../../../../../utils/indicatorLayer";
 import { queryData } from "../../../../../utils/queryExtraction";
@@ -45,12 +46,12 @@ export const referenceSimpleDefaultTemplate = `
       {% if obj.key not in ['attributes'] %}
         <tr>
             <td valign="top"><b>{{ obj.key | capitalize | humanize }}</b></td>
-            <td valign="top">{{ obj.value | safe }}</td>
+            <td valign="top">{{ obj.value }}</td>
         </tr>
       {% else %}
         <tr id="popup-attributes-wrapper">
             <td valign="top" colspan="2" style="text-align: center">
-                Loading attributes
+                {{ loading_attributes_text }}
             </td>
         </tr>        
       {% endif %}        
@@ -120,7 +121,7 @@ export function getDefaultPopup(currentIndicatorLayer) {
             {% for key, value in attributes %}
                   <tr>
                       <td valign="top"><b>{{ key | capitalize | humanize }}</b></td>
-                      <td valign="top">{{ value | safe }}</td>
+                      <td valign="top">{{ value }}</td>
                   </tr>
             {% endfor %}
         {% endif %}
@@ -220,8 +221,8 @@ export function updateCurrent(
                 for (const [key, value] of Object.entries(_data.attributes)) {
                   $("#popup-attributes-wrapper").before(`
                     <tr>
-                        <td valign="top"><b>${capitalize(key)}</b></td>
-                        <td valign="top">${value}</td>
+                        <td valign="top"><b>${escapeHtml(capitalize(key))}</b></td>
+                        <td valign="top">${escapeHtml(value)}</td>
                     </tr>
                   `);
                 }
@@ -593,7 +594,9 @@ export function popup(
       rawData.map((data, idx) => {
         const rows = [];
         Object.keys(data).forEach((key) => {
-          rows.push(`<tr><td><b>${key}</b></td><td>${data[key]}</td></tr>`);
+          rows.push(
+            `<tr><td><b>${escapeHtml(key)}</b></td><td>${escapeHtml(data[key])}</td></tr>`,
+          );
         });
         content.push(
           `<table id="row-data-${idx + 1}" class="maplibregl-popup-content-raw-data-row-data ${idx === 0 ? "selected" : ""}">${rows.join("")}</table>`,
@@ -740,7 +743,12 @@ export function popup(
               currentIndicatorLayer.popup_type !== "Simplified"
               ? currentIndicatorLayer.popup_template
               : referenceSimpleDefaultTemplate,
-            context,
+            {
+              ...context,
+              loading_attributes_text: i18n.t(
+                "dashboardPage.popupLoadingAttributes",
+              ),
+            },
           )}
           <div class="copy-context"><div class="loading">Loading</div></div>
       </div>

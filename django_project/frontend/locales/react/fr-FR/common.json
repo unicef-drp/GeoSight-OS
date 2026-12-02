@@ -236,6 +236,7 @@
     "indicators": "Indicateurs",
     "layers": "Couches",
     "loadingDashboardData": "Chargement des données du tableau de bord...",
+    "popupLoadingAttributes": "Chargement des attributs",
     "projectOverview": "Aperçu du projet",
     "projectOverviewClose": "Fermer",
     "projectOverviewNoShow": "Ne plus afficher !",
