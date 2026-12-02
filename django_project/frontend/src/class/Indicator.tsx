@@ -37,7 +37,12 @@ export class Indicator extends IndicatorData {
     this.url = `${apiUrl()}indicators/${indicator.id}/data/`;
   }
 
-  /** Return latest values of data **/
+  /**
+   * Return latest values of data.
+   * With byConceptUUID, return one latest value per place: the versions of
+   * a boundary (ucodes) share the concept uuid. On the same date, the newer
+   * version wins.
+   **/
   async valueLatest(
     params: any,
     onProgress: (progress: any) => void | null,
@@ -49,11 +54,17 @@ export class Indicator extends IndicatorData {
       "date",
       "time",
     ],
+    byConceptUUID: boolean = false,
   ) {
     params = dictDeepCopy(params);
     params["fields"] = fields;
-    params["distinct"] = "geom_id";
-    params["sort"] = "geom_id,-date";
+    if (byConceptUUID) {
+      params["distinct"] = "concept_uuid";
+      params["sort"] = "concept_uuid,-date,-entity_start_date,-id";
+    } else {
+      params["distinct"] = "geom_id";
+      params["sort"] = "geom_id,-date";
+    }
 
     let data: any = {};
     if (params["country_geom_id__in"]) {
