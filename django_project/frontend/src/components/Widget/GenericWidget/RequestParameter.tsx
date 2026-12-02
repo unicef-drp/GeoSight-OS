@@ -110,6 +110,10 @@ export default function RequestParameter({ widget, setParameter }: Props) {
           );
       }
     }
+    // One latest value per place (concept uuid), across boundary versions
+    if (isUsingConceptUUID) {
+      params["latest_value_by"] = "concept_uuid";
+    }
     // --------------------------------
     if (unitParameterUsed.geographic_units.length > 0) {
       params["geom_id__in"] = unitParameterUsed.geographic_units.map(
