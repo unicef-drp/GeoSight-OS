@@ -16,6 +16,7 @@ __copyright__ = ('Copyright 2023, Unicef')
 
 import base64
 import json
+import os
 
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -453,12 +454,58 @@ class DashboardListApiTest(BasePermissionTest.TestCase):
         )
         duplicated = Dashboard.objects.get(slug=resource.slug + '-1')
         duplicated_story = duplicated.dashboardstory_set.get(name='Page A')
-        self.assertEqual(duplicated_story.icon.name, story.icon.name)
+        # The copy has its own file with the same image.
+        self.assertNotEqual(duplicated_story.icon.name, story.icon.name)
+        with duplicated_story.icon.open('rb') as _file:
+            self.assertEqual(_file.read(), png)
         self.assertNotEqual(duplicated_story.bookmark_id, bookmark.id)
         self.assertEqual(duplicated_story.bookmark.dashboard, duplicated)
         self.assertEqual(
             duplicated.stories_structure, {'children': [duplicated_story.id]}
         )
+
+        # Replacing or deleting the copy's thumbnail keeps the original.
+        original_path = story.icon.path
+        duplicated_story.icon = SimpleUploadedFile(
+            'other.png', png, content_type='image/png'
+        )
+        duplicated_story.save()
+        self.assertTrue(os.path.isfile(original_path))
+        duplicated_story.delete()
+        self.assertTrue(os.path.isfile(original_path))
+
+    def test_new_story_pages_keep_own_thumbnails(self):
+        """New pages saved together each get their own thumbnail."""
+        resource, bookmark, story = self._story_dashboard()
+        png_a = base64.b64decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMA'
+            'ASsJTYQAAAAASUVORK5CYII='
+        )
+        png_b = png_a + b'b'
+        # The admin gives unsaved pages temporary ids (max id + 1, ...).
+        new_a, new_b = story.id + 1000, story.id + 1001
+        resource.save_stories(
+            [
+                {'id': story.id, 'name': 'Page A'},
+                {'id': new_a, 'name': 'Page B'},
+                {'id': new_b, 'name': 'Page C'},
+            ],
+            files={
+                f'story_icon_{new_a}': SimpleUploadedFile(
+                    'b.png', png_a, content_type='image/png'
+                ),
+                f'story_icon_{new_b}': SimpleUploadedFile(
+                    'c.png', png_b, content_type='image/png'
+                ),
+            }
+        )
+        page_b = resource.dashboardstory_set.get(name='Page B')
+        page_c = resource.dashboardstory_set.get(name='Page C')
+        self.assertNotEqual(page_b.icon.name, page_c.icon.name)
+        with page_b.icon.open('rb') as _file:
+            self.assertEqual(_file.read(), png_a)
+        with page_c.icon.open('rb') as _file:
+            self.assertEqual(_file.read(), png_b)
 
     def test_delete_api(self):
         """Test list API."""

@@ -18,6 +18,7 @@ import os.path
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.files.base import ContentFile
 from django.contrib.gis.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -971,8 +972,20 @@ class Dashboard(
 
             update_fields = []
             if origin_story.icon and not story.icon:
-                story.icon = origin_story.icon
-                update_fields.append('icon')
+                # Copy the file: a shared file would be deleted from disk
+                # when either page replaces or deletes its thumbnail.
+                try:
+                    with origin_story.icon.open('rb') as icon_file:
+                        content = icon_file.read()
+                except (OSError, ValueError):
+                    content = None
+                if content:
+                    story.icon.save(
+                        os.path.basename(origin_story.icon.name),
+                        ContentFile(content),
+                        save=False
+                    )
+                    update_fields.append('icon')
 
             origin_bookmark = origin_story.bookmark
             if origin_bookmark:
