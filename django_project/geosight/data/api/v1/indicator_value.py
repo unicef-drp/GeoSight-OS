@@ -15,8 +15,12 @@ __date__ = '05/03/2025'
 __copyright__ = ('Copyright 2025, Unicef')
 
 from rest_framework.exceptions import PermissionDenied, ValidationError
-from django.db.models import OuterRef, Subquery, Sum, Min, Max, Avg, Count
-from django.db.models.functions import ExtractDay, ExtractMonth, ExtractYear
+from django.db.models import (
+    F, OuterRef, Subquery, Sum, Min, Max, Avg, Count
+)
+from django.db.models.functions import (
+    Coalesce, ExtractDay, ExtractMonth, ExtractYear
+)
 from django.http import HttpResponseBadRequest
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework.decorators import action
@@ -285,12 +289,20 @@ class IndicatorValueApiUtilities:
             Comma-separated list of aggregation functions to apply.
             Valid values are ``min``, ``max``, and ``avg``.
             Defaults to ``min,max,avg``.
+        :query string latest_value:
+            If set, use only the latest value of each geometry.
+        :query string latest_value_by:
+            ``concept_uuid``: with ``latest_value``, use only the latest
+            value of each place, across the versions of its boundary
+            (ucodes sharing the concept uuid). On the same date, the
+            newer version wins.
 
         :return: A JSON response containing the requested statistics.
         :rtype: rest_framework.response.Response
 
         :status 200: Successfully returns the requested aggregations.
-        :status 400: If ``keys`` is missing, empty, or contains invalid values.
+        :status 400: If ``keys`` is missing, empty, or contains invalid values,
+            or if ``latest_value_by`` is not ``concept_uuid``.
         """
         default_methods = ['min', 'max', 'avg']
         keys = request.GET.get(
@@ -305,9 +317,29 @@ class IndicatorValueApiUtilities:
 
         query = self.get_queryset()
 
+        latest_value_by = request.GET.get('latest_value_by', None)
+        if latest_value_by and latest_value_by != 'concept_uuid':
+            return HttpResponseBadRequest(
+                f'latest_value_by {latest_value_by} is not recognized. '
+                f'latest_value_by: concept_uuid'
+            )
+
         # Use latest value if latest_value is true
         latest_value = request.GET.get('latest_value', False)
-        if latest_value:
+        if latest_value and latest_value_by:
+            # One latest value per place: the versions of a boundary
+            # share the concept uuid. Same date: the newer version wins.
+            query = query.annotate(
+                place=Coalesce('concept_uuid', 'geom_id')
+            )
+            latest_pk = query.filter(
+                place=OuterRef('place'),
+                indicator_id=OuterRef('indicator_id')
+            ).order_by(
+                '-date', F('entity_start_date').desc(nulls_last=True), '-id'
+            ).values('pk')[:1]
+            query = query.filter(pk=Subquery(latest_pk))
+        elif latest_value:
             latest_pk = query.filter(
                 geom_id=OuterRef('geom_id'),
                 indicator_id=OuterRef('indicator_id')
