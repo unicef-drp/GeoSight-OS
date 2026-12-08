@@ -236,6 +236,7 @@
     "indicators": "Indicators",
     "layers": "Layers",
     "loadingDashboardData": "Loading Dashboard Data...",
+    "popupLoadingAttributes": "Loading attributes",
     "projectOverview": "Project Overview",
     "projectOverviewClose": "Close",
     "projectOverviewNoShow": "Do not show this again!",

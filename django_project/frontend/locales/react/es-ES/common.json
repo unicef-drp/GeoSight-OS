@@ -236,6 +236,7 @@
     "indicators": "Indicadores",
     "layers": "Capas",
     "loadingDashboardData": "Cargando datos del panel...",
+    "popupLoadingAttributes": "Cargando atributos",
     "projectOverview": "Resumen del proyecto",
     "projectOverviewClose": "Cerrar",
     "projectOverviewNoShow": "¡No mostrar esto de nuevo!",

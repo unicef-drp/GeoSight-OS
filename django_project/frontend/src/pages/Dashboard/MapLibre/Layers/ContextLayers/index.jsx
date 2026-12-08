@@ -22,7 +22,11 @@ import { centroid as turfCentroid } from "@turf/turf";
 import { useSelector } from "react-redux";
 import { hasLayer, hasSource, removeLayer } from "../../utils";
 import { arcGisLayer, geojsonLayer, rasterTileLayer } from "../../LayerType";
-import { dictDeepCopy, parseDateTime } from "../../../../../utils/main";
+import {
+  dictDeepCopy,
+  escapeHtml,
+  parseDateTime,
+} from "../../../../../utils/main";
 import { popupTemplate } from "../../utils/Popup";
 import {
   dataStructureToListData
@@ -60,6 +64,21 @@ function removeLayers(map, id) {
   markersContextLayers[map.getContainer().id][id] = [];
 }
 
+/**
+ * Return a feature property as safe HTML for the popup.
+ * A web address (http or https) becomes a link; everything else is text.
+ */
+const popupValue = (value) => {
+  if (value === null || value === undefined) {
+    return value;
+  }
+  if (typeof value === "string" && /^https?:\/\//i.test(value.trim())) {
+    const url = escapeHtml(value.trim());
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
+  }
+  return escapeHtml(value);
+};
+
 /*** For popup **/
 const popupFeature = (featureProperties, name, fields, defaultField) => {
   let properties = dictDeepCopy(featureProperties);
@@ -71,7 +90,13 @@ const popupFeature = (featureProperties, name, fields, defaultField) => {
     delete properties["cluster"];
     delete properties["cluster_id"];
   }
-  let newProperties = properties;
+  // The popup template renders values as HTML, so every value is escaped here.
+  let newProperties = {};
+  Object.keys(properties).forEach((key) => {
+    const value = properties[key];
+    newProperties[key] =
+      value === null || value === undefined ? value : escapeHtml(value);
+  });
   if (fields) {
     fields.map((field) => {
       if (field.visible !== false) {
@@ -94,17 +119,11 @@ const popupFeature = (featureProperties, name, fields, defaultField) => {
     newProperties = {};
     fields.forEach((field, idx) => {
       if (field.visible === false) return;
-      let value = "–";
-      try {
-        value = properties[field.alias];
-        if (value.includes("http")) {
-          value = `<a href="${value}" target="_blank">${value}</a>`;
-        }
-      } catch (err) {}
+      let value = properties[field.alias];
       if (value === undefined) {
         value = "–";
       }
-      newProperties[field.alias] = value;
+      newProperties[field.alias] = popupValue(value);
     });
   }
   return popupTemplate(null, newProperties, {
