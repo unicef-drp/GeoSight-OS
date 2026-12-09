@@ -16,7 +16,7 @@
 import React from "react";
 import AutoStoriesIcon from "@mui/icons-material/AutoStories";
 
-import { Plugin, PluginChild } from "../../MapLibre/Plugin";
+import { Plugin, PluginChild } from "../../MapLibre/utils/Plugin";
 
 interface Props {
   enabled: boolean;

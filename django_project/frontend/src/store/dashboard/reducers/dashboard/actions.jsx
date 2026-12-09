@@ -259,8 +259,8 @@ function receive(data, error = null) {
 /**
  * Fetching dashboard data.
  */
-export function fetch(dispatch, dashboardUrlAPI = urls.dashboardData) {
-  fetchingData(dashboardUrlAPI, {}, {}, async function (response, error) {
+export function fetch(dispatch) {
+  fetchingData(urls.dashboardData, {}, {}, async function (response, error) {
     await updateColorPaletteData()
       .then((palettes) => {
         dispatch(receive(response, null));

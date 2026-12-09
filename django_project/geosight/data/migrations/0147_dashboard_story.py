@@ -7,7 +7,7 @@ import django.db.models.deletion
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('geosight_data', '0141_dashboard_auto_zoom_to_filter'),
+        ('geosight_data', '0146_auto_20260611_0751'),
     ]
 
     operations = [
