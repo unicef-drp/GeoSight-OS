@@ -90,6 +90,22 @@ export function capitalize(target) {
 }
 
 /**
+ * Escape a value so that it is shown as text when it is put into HTML.
+ * Use it for data (indicator values, attributes, feature properties)
+ * that goes into an HTML string.
+ * @param {*} value Value to escape; it is converted with String().
+ * @returns {string} Escaped string.
+ */
+export function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+/**
  * JSON TO PARAMS
  */
 export function jsonToUrlParams(object) {

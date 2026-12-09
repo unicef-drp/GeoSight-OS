@@ -76,7 +76,7 @@ services:
       dockerfile: deployment/docker/Dockerfile
       target: dev
     container_name: "geosight_webpack"
-    image: kartoza/geosight:${DJANGO_TAG}-dev
+    image: unicef/geosight:${DJANGO_TAG}-dev
     volumes:
       - ../django_project:/home/web/django_project
       - ./volumes/static:/home/web/static
@@ -101,7 +101,7 @@ services:
       context: ../
       dockerfile: deployment/docker/Dockerfile
       target: dev
-    image: kartoza/geosight:${DJANGO_TAG:-0.3.0}-dev
+    image: unicef/geosight:${DJANGO_TAG:-0.3.0}-dev
     container_name: "geosight_dev"
     volumes:
       - ../:/home/web/project
@@ -119,6 +119,10 @@ services:
       - DATABASE_HOST=${DATABASE_HOST:-db}
       - RABBITMQ_HOST=${RABBITMQ_HOST:-rabbitmq}
       - DJANGO_SETTINGS_MODULE=core.settings.dev
+
+      # Redis config (Celery broker), same as x-common-django
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-redis_password}
       - INITIAL_FIXTURES=${INITIAL_FIXTURES:-True}
       - SECRET_KEY=${SECRET_KEY:-''}
 
@@ -141,13 +145,19 @@ services:
 
       # PLUGINS
       - PLUGINS=${PLUGINS:-''}
-      - INITIAL_KARTOZA_DATA=${INITIAL_KARTOZA_DATA:-''}
+      - INITIAL_DEFAULT_DATA=${INITIAL_DEFAULT_DATA:-''}
     ports:
       # for django test server
       - "2000:8080"
       # for ssh
       - "2001:22"
     entrypoint: [ "/home/web/django_project/entrypoint.dev.sh" ]
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080" ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
     links:
       - db
       - redis

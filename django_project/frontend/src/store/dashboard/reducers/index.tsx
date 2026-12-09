@@ -26,12 +26,11 @@ import datasetGeometriesReducer from "./datasetGeometries";
 import indicatorsDataReducer from "./indicatorsData";
 import indicatorsMetadataReducer from "./indicatorsMetadata";
 import indicatorLayerMetadataReducer from "./indicatorLayerMetadata";
+import indicatorLayersDataReducer from "./indicatorLayersData";
 import relatedTableDataReducer from "./relatedTableData";
 import ReferenceLayerDataReducer from "./referenceLayerData";
 import filteredGeometriesReducer from "./filteredGeometries";
 import globalStateReducer from "./globalState";
-import selectedIndicatorLayerReducer from "./selectedIndicatorLayer";
-import selectedIndicatorSecondLayerReducer from "./selectedIndicatorSecondLayer";
 import selectedAdminLevelReducer from "./selectedAdminLevel";
 import selectedBookmarkReducer from "./selectedBookmark";
 import selectedGlobalTimeReducer from "./selectedGlobalTime";
@@ -54,12 +53,11 @@ const rootReducer = combineReducers({
   indicatorsMetadata: indicatorsMetadataReducer,
   indicatorLayerMetadata: indicatorLayerMetadataReducer,
   referenceLayerData: ReferenceLayerDataReducer,
+  indicatorLayersData: indicatorLayersDataReducer,
   relatedTableData: relatedTableDataReducer,
   filteredGeometries: filteredGeometriesReducer,
   globalState: globalStateReducer,
   selectedAdminLevel: selectedAdminLevelReducer,
-  selectedIndicatorLayer: selectedIndicatorLayerReducer,
-  selectedIndicatorSecondLayer: selectedIndicatorSecondLayerReducer,
   selectedBookmark: selectedBookmarkReducer,
   selectedGlobalTime: selectedGlobalTimeReducer,
   selectedGlobalTimeConfig: selectedGlobalTimeConfigReducer,

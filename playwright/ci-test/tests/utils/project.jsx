@@ -13,10 +13,14 @@ export async function saveAsProject(page, inputName, outputName) {
   await page.getByRole('textbox', { name: 'Example: Afghanistan Risk' }).fill(outputName);
   await page.getByRole('button', { name: 'Create' }).click();
   await page.waitForURL(`${BASE_URL}/admin/project/${nameToSlug(outputName)}/edit`);
+  await expect(page.locator('div').getByText('Fetching Project Data...')).toBeHidden();
 }
 
-export async function viewProject(page, name) {
+export async function viewProject(page, name, hasCloseButton = false) {
   await page.goto(`/project/${nameToSlug(name)}`);
+  if (hasCloseButton) {
+    await page.getByRole('button', { name: 'Close' }).click();
+  }
 }
 
 export async function editProject(page, name) {
@@ -29,6 +33,12 @@ export async function fillProjectName(page, name) {
   await page.getByRole('textbox', { name: 'Example: Afghanistan Risk' }).click();
   await page.keyboard.type(name);
   await delay(1000)
+}
+
+export async function saveProject(page) {
+  await page.getByText('Save', { exact: true }).isEnabled();
+  await page.getByText('Save', { exact: true }).click();
+  await expect(page.getByText('Configuration has been saved!')).toBeVisible();
 }
 
 export async function deleteProject(page, name) {

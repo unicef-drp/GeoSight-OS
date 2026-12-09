@@ -48,15 +48,18 @@ POPUP_TYPES = (
     ("Simplified", "Simplified"),
     ("Custom", "Custom")
 )
+TYPE_FLOAT_INDICATOR = 'float'
 TYPE_SINGLE_INDICATOR = 'Single Indicator'
 TYPE_MULTI_INDICATOR = 'Multi Indicator'
 TYPE_DYNAMIC_INDICATOR = 'Dynamic Indicator'
 TYPE_RELATED_TABLE = 'Related Table'
+TYPE_SDMX = 'SDMX Indicator Layer'
 LAYER_TYPES = (
     (TYPE_SINGLE_INDICATOR, TYPE_SINGLE_INDICATOR),
     (TYPE_MULTI_INDICATOR, TYPE_MULTI_INDICATOR),
     (TYPE_DYNAMIC_INDICATOR, TYPE_DYNAMIC_INDICATOR),
     (TYPE_RELATED_TABLE, TYPE_RELATED_TABLE),
+    (TYPE_SDMX, TYPE_SDMX),
 )
 
 
@@ -69,9 +72,22 @@ class DashboardIndicatorLayer(
         max_length=512,
         blank=True, null=True
     )
+    override_name = models.BooleanField(
+        default=False,
+        help_text="If set to false, the object's name will be used."
+    )
+
     description = models.TextField(
         blank=True, null=True
     )
+    override_description = models.BooleanField(
+        default=False,
+        help_text="If set to false, the object's name will be used."
+    )
+    source = models.TextField(
+        blank=True, null=True
+    )
+
     level_config = models.JSONField(null=True, blank=True, default=dict)
     type = models.CharField(
         max_length=48,
@@ -130,14 +146,21 @@ class DashboardIndicatorLayer(
     @property
     def label(self):
         """Return label data."""
+        if (
+                self.type != TYPE_SINGLE_INDICATOR and
+                self.type.lower() != TYPE_FLOAT_INDICATOR
+        ):
+            return self.name
+
+        if self.override_name:
+            return self.name
+
+        # If this is related table
         related_tables = self.dashboardindicatorlayerrelatedtable_set
         if related_tables.count():
-            return self.name
+            return related_tables.first().related_table.name
 
-        # If it is multi indicator
-        if self.name:
-            return self.name
-
+        # If it is indicator, use first one
         layer_indicator = self.dashboardindicatorlayerindicator_set.first()
         indicator = layer_indicator.indicator if layer_indicator else None
         return indicator.name if indicator else ""
@@ -145,14 +168,21 @@ class DashboardIndicatorLayer(
     @property
     def desc(self):
         """Return description data."""
-        related_tables = self.dashboardindicatorlayerrelatedtable_set
-        if related_tables.count():
+        if (
+                self.type != TYPE_SINGLE_INDICATOR and
+                self.type.lower() != TYPE_FLOAT_INDICATOR
+        ):
             return self.description
 
-        # If it is multi indicator
-        if self.description:
-            return self.description if self.description else ''
+        if self.override_description:
+            return self.description
 
+        # If this is related table
+        related_tables = self.dashboardindicatorlayerrelatedtable_set
+        if related_tables.count():
+            return related_tables.first().related_table.description
+
+        # If it is indicator, use first one
         layer_indicator = self.dashboardindicatorlayerindicator_set.first()
         indicator = layer_indicator.indicator if layer_indicator else None
         return indicator.description if indicator else ""
@@ -207,7 +237,7 @@ class DashboardIndicatorLayer(
         """If using obj style."""
         return (
                 self.is_single and self.override_style
-        ) or self.type == TYPE_DYNAMIC_INDICATOR \
+        ) or self.type == TYPE_DYNAMIC_INDICATOR or self.type == TYPE_SDMX \
             or self.dashboardindicatorlayerrelatedtable_set.first()
 
     @property
@@ -215,7 +245,7 @@ class DashboardIndicatorLayer(
         """If using obj style."""
         return (
                 self.is_single and self.override_label
-        ) or self.type == TYPE_DYNAMIC_INDICATOR \
+        ) or self.type == TYPE_DYNAMIC_INDICATOR or self.type == TYPE_SDMX \
             or self.dashboardindicatorlayerrelatedtable_set.first()
 
     @property

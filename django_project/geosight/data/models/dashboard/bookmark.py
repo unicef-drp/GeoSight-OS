@@ -55,6 +55,21 @@ class DashboardBookmarkAbstract(models.Model):
         ContextLayer, blank=True
     )
     context_layers_config = models.JSONField(null=True, blank=True)
+    map_mode = models.CharField(
+        max_length=255,
+        blank=True, null=True,
+        help_text=_(
+            'Map mode of the dashboard. '
+            'is it compare_layers or side_by_side_view.'
+        )
+    )
+    side_by_side_view_sync = models.BooleanField(
+        null=True, blank=True,
+        help_text=_(
+            'Whether the maps of the side by side view move together. '
+            'Empty means the default (on).'
+        )
+    )
 
     # TransparencySlider
     transparency_config = models.JSONField(

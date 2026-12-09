@@ -24,8 +24,6 @@ import { MeasurementTool } from "./Measurement";
 import { ZonalAnalysisComponent } from "./ZonalAnalysis";
 import { Variables } from "../../../../utils/Variables";
 import { isDashboardToolEnabled } from "../../../../selectors/dashboard";
-import CompositeIndexLayerToolbar
-  from "../../../../components/IndicatorLayer/CompositeIndexLayer/Toolbar";
 
 import "./style.scss";
 
@@ -34,9 +32,7 @@ interface Props {
   started: () => void;
 }
 
-/**
- * PopupToolbars
- */
+/** PopupToolbars */
 export const PopupToolbars = forwardRef(({ map }: Props, ref) => {
   const measurementRef = useRef(null);
   const zonalAnalysisRef = useRef(null);
@@ -46,13 +42,13 @@ export const PopupToolbars = forwardRef(({ map }: Props, ref) => {
       measurementRef?.current?.redraw();
     },
     isMeasurementToolActive() {
-      measurementRef?.current?.isActive();
+      return measurementRef?.current?.isActive() ?? false;
     },
     redrawZonalAnalysis() {
       zonalAnalysisRef?.current?.redraw();
     },
     isZonalAnalysisActive() {
-      zonalAnalysisRef?.current?.isActive();
+      return zonalAnalysisRef?.current?.isActive() ?? false;
     },
   }));
 
@@ -62,15 +58,8 @@ export const PopupToolbars = forwardRef(({ map }: Props, ref) => {
   const zonalAnalysisEnabled = useSelector(
     isDashboardToolEnabled(Variables.DASHBOARD.TOOL.ZONAL_ANALYSIS),
   );
-  const compositeIndexLayerEnabled = useSelector(
-    isDashboardToolEnabled(Variables.DASHBOARD.TOOL.COMPOSITE_INDEX_LAYER),
-  );
 
-  if (
-    !measurementEnabled &&
-    !zonalAnalysisEnabled &&
-    !compositeIndexLayerEnabled
-  ) {
+  if (!measurementEnabled && !zonalAnalysisEnabled) {
     return null;
   }
   return (
@@ -96,7 +85,6 @@ export const PopupToolbars = forwardRef(({ map }: Props, ref) => {
           started={() => measurementRef?.current?.stop()}
         />
       )}
-      {compositeIndexLayerEnabled && <CompositeIndexLayerToolbar />}
     </>
   );
 });

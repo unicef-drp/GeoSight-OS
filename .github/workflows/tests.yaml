@@ -17,7 +17,7 @@ on:
   push:
     branches: [ main ]
   pull_request:
-    branches: [ main, version-2.0.0, Filter-improvement ]
+    branches: [ main, version-2.0.0 ]
 
 jobs:
   flake8_py3:
@@ -27,7 +27,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: 3.8.18
+          python-version: "3.10"
           architecture: x64
       - name: Checkout Repository
         uses: actions/checkout@v3
@@ -59,14 +59,18 @@ jobs:
     name: Build Docker Image
     runs-on: ubuntu-latest
     env:
-      APP_IMAGE: kartoza/geosight:dev
+      APP_IMAGE: unicef/geosight:dev
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v3
-        with:
-          ref: ${{ github.head_ref }}
       - name: Display branch
-        run: git branch --show-current
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+        run: |
+          echo "Repository: $REPO"
+          echo "Branch: $BRANCH"
+          git log -1 --oneline
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v2
@@ -94,7 +98,7 @@ jobs:
 
       - name: ✅ Check GDAL version inside geosight_dev
         run: |
-          docker run --rm --entrypoint "" kartoza/geosight:dev sh -c '\
+          docker run --rm --entrypoint "" unicef/geosight:dev sh -c '\
             VERSION=$(gdalinfo --version | awk '\''{print $2}'\'') && \
             echo "GDAL version: $VERSION" && \
             if [ "$(printf "%s\n" "3.0.9" "$VERSION" | sort -V | head -n1)" = "3.0.9" ] && [ "$VERSION" != "3.0.9" ]; then \
@@ -122,7 +126,9 @@ jobs:
           { id: "e2e-project-features", mode: "e2e", path: "tests/admin/project_features/", workers: 3, script: "make load-test-data" },
           { id: "e2e-project-features-2", mode: "e2e", path: "tests/admin/project_features_2/", workers: 3, script: "make load-test-data" },
           { id: "e2e-project-features-3", mode: "e2e", path: "tests/admin/project_features_3/", workers: 3, script: "make load-test-data" },
+          { id: "e2e-project-features-4", mode: "e2e", path: "tests/admin/project_features_4/", workers: 3, script: "make load-test-data" },
           { id: "e2e-admin-create", mode: "e2e", path: "tests/admin/admin_create/", workers: 3, script: "make load-test-data" },
+          { id: "e2e-admin-user", mode: "e2e", path: "tests/admin/admin_user/", workers: 3, script: "make load-test-data" },
           { id: "e2e-admin-list", mode: "e2e", path: "tests/admin/admin_list/", workers: 3, script: "make load-test-data" },
           { id: "e2e-admin-edit", mode: "e2e", path: "tests/admin/admin_edit/", workers: 3, script: "make load-test-data" },
           { id: "e2e-importer", mode: "e2e", path: "tests/admin/importer/", workers: 3, script: "make load-test-data" },
@@ -140,18 +146,22 @@ jobs:
           # Data restorer test
           { id: "e2e-data-restorer-plugin-disabled", mode: "e2e", path: "tests/admin/data_restorer/disabled.ts", workers: 1, plugins: "cloud_native_gis,reference_dataset" },
 
-          { id: "e2e-data-restorer-plugin-enable-country-data", mode: "e2e", path: "tests/admin/data_restorer/country_data.ts", workers: 1, plugins: "cloud_native_gis,reference_dataset,data_restorer", initial_kartoza_data: "true" },
+          { id: "e2e-data-restorer-plugin-enable-country-data", mode: "e2e", path: "tests/admin/data_restorer/country_data.ts", workers: 1, plugins: "cloud_native_gis,reference_dataset,data_restorer", initial_default_data: "true" },
           { id: "e2e-data-restorer-plugin-enable-with-data", mode: "e2e", path: "tests/admin/data_restorer/with_data.ts", workers: 1, script: "make load-test-data", plugins: "cloud_native_gis,reference_dataset,data_restorer" },
         ]
     env:
-      APP_IMAGE: kartoza/geosight
+      APP_IMAGE: unicef/geosight
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v3
-        with:
-          ref: ${{ github.head_ref }}
       - name: Display branch
-        run: git branch --show-current
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+        run: |
+          echo "Repository: $REPO"
+          echo "Branch: $BRANCH"
+          git log -1 --oneline
 
       - name: Restore Docker Image from Cache
         uses: actions/cache@v3
@@ -171,8 +181,8 @@ jobs:
           if [ -n "${{ matrix.test_suite.plugins }}" ]; then
             sed -i 's/- PLUGINS=tenants,reference_dataset,cloud_native_gis/- PLUGINS=${{ matrix.test_suite.plugins }}/g' docker-compose.override.yml
           fi
-          if [ -n "${{ matrix.test_suite.initial_kartoza_data }}" ]; then
-            sed -i 's/- INITIAL_KARTOZA_DATA=""/- INITIAL_KARTOZA_DATA=true/g' docker-compose.override.yml
+          if [ -n "${{ matrix.test_suite.initial_default_data }}" ]; then
+            sed -i 's/- INITIAL_DEFAULT_DATA=""/- INITIAL_DEFAULT_DATA=true/g' docker-compose.override.yml
           fi
           cd ../
           make dev-ci-test

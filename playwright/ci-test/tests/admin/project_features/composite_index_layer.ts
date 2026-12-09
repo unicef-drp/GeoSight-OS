@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   deleteProject,
   saveAsProject,
+  saveProject,
   viewProject
 } from "../../utils/project";
 import { deleteIndicatorByName } from "../../utils/indicator";
@@ -106,8 +107,7 @@ test.describe('Composite index layer', () => {
     // --------------------------------------------------------------------
     // Save
     // --------------------------------------------------------------------
-    await page.getByText('Save', { exact: true }).isEnabled();
-    await page.getByText('Save', { exact: true }).click();
+    await saveProject(page);
 
     // --------------------------------------------------------------------
     // View the project
@@ -163,8 +163,6 @@ test.describe('Composite index layer', () => {
       name: 'Kenya Indicator A',
       exact: true
     })).not.toBeDisabled();
-    // await expect(page.getByRole('checkbox', { name: indicatorName, exact: true })).toBeDisabled();
-
 
     await page.getByTitle('Turn on compare Layers').click();
     await expect(page.getByTitle('Activate composite index layer')).toBeVisible();

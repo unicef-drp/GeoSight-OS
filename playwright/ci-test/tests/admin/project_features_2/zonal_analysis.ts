@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   deleteProject,
   saveAsProject,
+  saveProject,
   viewProject
 } from "../../utils/project";
 
@@ -45,8 +46,8 @@ test.describe('Zonal analysis', () => {
     // --------------------------------------------------------------------
     // Save
     // --------------------------------------------------------------------
-    await page.getByText('Save', { exact: true }).isEnabled();
-    await page.getByText('Save', { exact: true }).click();
+    await saveProject(page);
+
 
     // --------------------------------------------------------------------
     // View the project
@@ -58,7 +59,7 @@ test.describe('Zonal analysis', () => {
     await page.getByTitle('Zonal Analysis').click();
     await page.getByRole('region', { name: 'Map' }).click({
       position: {
-        x: 592,
+        x: 312,
         y: 344
       }
     });

@@ -56,7 +56,7 @@ export async function updateColorPaletteData() {
 /** Return layer style config */
 export function returnLayerStyleConfig(layer, indicators) {
   let config = {};
-  if (layer.id) {
+  if (layer?.id) {
     config = dictDeepCopy(layer);
     // Use layer rules
     // If not, use first indicator rules
@@ -91,6 +91,7 @@ export const indicatorLayerStyle = (
   filteredGeometries,
   initConfig,
   referenceLayer,
+  indicatorLayersData,
 ) => {
   // Get rules
   let config = returnLayerStyleConfig(layer, indicators);
@@ -108,6 +109,7 @@ export const indicatorLayerStyle = (
       config?.style_config?.sync_filter ? filteredGeometries : null,
       referenceLayer,
       admin_level,
+      indicatorLayersData,
     );
     style = createDynamicStyle(
       data[0]?.data,

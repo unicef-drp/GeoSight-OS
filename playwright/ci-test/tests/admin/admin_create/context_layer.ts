@@ -44,7 +44,12 @@ test.describe('Context layer create admin', () => {
 
     // Labels
     await page.getByText('Label').first().click();
-    await page.getByRole('textbox').nth(4).fill('{Partner}');
+    // The label text field, not a position among all textboxes on the page
+    const labelText = page.locator('.ArcgisConfig.Label .BasicFormSection')
+      .filter({ has: page.locator('label.form-label', { hasText: /^Text$/ }) })
+      .getByRole('textbox');
+    await labelText.fill('{Partner}');
+    await expect(labelText).toHaveValue('{Partner}');
 
     await page.getByRole('button', { name: 'Save' }).click();
     await expect(page.locator('[data-wrapper-name="related_table_selector"]')).not.toContainText('This field is required.');
@@ -55,8 +60,8 @@ test.describe('Context layer create admin', () => {
     await delay(2000);
     await page.getByRole('region', { name: 'Map' }).click({
       position: {
-        x: 531,
-        y: 347
+        x: 527,
+        y: 345
       }
     });
     await expect(page.locator('.maplibregl-popup-content-wrapper tr')).toHaveCount(5);
@@ -104,6 +109,15 @@ test.describe('Context layer create admin', () => {
     // File chooser
     {
       await page.locator('input[type="file"]').setInputFiles(
+        path.join(__dirname, 'sample_data', 'capital_cities_id_string.zip')
+      );
+      await expect(page.locator('.UploadFile').first()).toContainText("Status : Failed", { timeout: 10000 });
+      await expect(page.locator('.UploadFile').first()).toContainText("Column 'id' must be integer or bigint, got 'object'. Please rename or remove the 'id' column from your data.", { timeout: 10000 });
+    }
+
+    // File chooser
+    {
+      await page.locator('input[type="file"]').setInputFiles(
         path.join(__dirname, 'sample_data', 'capital_cities.zip')
       );
       await expect(page.locator('.UploadFile').first()).toContainText("Progress : 100", { timeout: 10000 });
@@ -112,10 +126,11 @@ test.describe('Context layer create admin', () => {
     // Check field
     await page.locator('.AdminContent > .AdminForm > .TabPrimary').getByText('Fields').click();
     await page.locator('label').filter({ hasText: 'Override field config from' }).click();
-    await expect(page.locator('.DragDropItem ')).toHaveCount(3);
+    await expect(page.locator('.DragDropItem ')).toHaveCount(4);
     await expect(page.locator('.DragDropItem').nth(0).locator('td').nth(1)).toHaveText('CITY_TYPE');
     await expect(page.locator('.DragDropItem').nth(1).locator('td').nth(1)).toHaveText('CITY_NAME');
     await expect(page.locator('.DragDropItem').nth(2).locator('td').nth(1)).toHaveText('COUNTRY');
+    await expect(page.locator('.DragDropItem').nth(3).locator('td').nth(1)).toHaveText('id');
     await page.locator('label').filter({ hasText: 'Override field config from' }).click();
 
     await page.getByText('Save').isEnabled();
@@ -145,9 +160,14 @@ test.describe('Context layer create admin', () => {
     if (!await page.locator('.DragDropItem').first().isVisible()) {
       await page.locator('label').filter({ hasText: 'Override field config from' }).click();
     }
-    await expect(page.locator('.DragDropItem')).toHaveCount(1);
+    await expect(page.locator('.DragDropItem')).toHaveCount(2);
     await expect(page.locator('.DragDropItem').nth(0).locator('td').nth(1)).toHaveText('COUNTRY');
+    await expect(page.locator('.DragDropItem').nth(1).locator('td').nth(1)).toHaveText('id');
     await page.locator('label').filter({ hasText: 'Override field config from' }).click();
+
+    // Check data
+    await page.locator('.AdminContent > .AdminForm > .TabPrimary').getByText('Data').click();
+    await expect(page.locator('.Data .MuiTablePagination-displayedRows').filter({ hasText: '1–15 of 15' })).toBeVisible();
 
     // Wait 2 second
     await delay(2000);

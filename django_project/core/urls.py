@@ -34,7 +34,7 @@ from core.api.maintenance import MaintenanceAPI
 from core.api.proxy import ProxyView
 from core.api.refresh_materialized_view import RefreshMaterializedViewApi
 from core.api.sentry import trigger_error
-from core.api.user import UserApiKey
+from core.api.user import UserApiKey, UserChangePassword
 
 
 class CustomSchemaGenerator(OpenAPISchemaGenerator):
@@ -103,6 +103,11 @@ user_api = [
         UserApiKey.as_view(),
         name='user-api-key'
     ),
+    url(
+        r'^(?P<pk>\d+)/change-password',
+        UserChangePassword.as_view(),
+        name='user-change-password'
+    ),
 ]
 # COLOR API
 color_api = [
@@ -136,7 +141,6 @@ api = [
     url(r'^maintenance$', MaintenanceAPI.as_view(), name='maintenance-view'),
     url(r'^color/palette/', include(color_api)),
     url(r'^user/', include(user_api)),
-    url(r'^user/', include(user_api)),
     url(r'^access/', include(request_access_api)),
     url(
         r'^refresh-materialized-view$', RefreshMaterializedViewApi.as_view(),
@@ -153,6 +157,10 @@ if settings.TENANTS_ENABLED:
 urlpatterns += (
     url(r'^tinymce/', include('tinymce.urls')),
     url(r'^proxy', ProxyView.as_view(), name='proxy-view'),
+    url(
+        r'^api/example/',
+        include('geosight.example.urls', namespace='geosight-example')
+    ),
     url(r'^api/v1/', include('core.urls_v1')),
     url(r'^api/', include(api)),
     url(r'^sentry-debug', trigger_error),

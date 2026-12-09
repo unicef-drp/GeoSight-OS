@@ -1,11 +1,14 @@
 import { formatStyle } from "../../../../../utils/label.tsx";
 import { hasLayer, hasSource } from "../../utils";
-import { addLayerWithOrder } from "../../Render";
+import { addLayerWithOrder } from "../../utils/Render";
 import { Variables } from "../../../../../utils/Variables";
 import { Logger } from "../../../../../utils/logger";
 
 /** Render label **/
 export const renderContextLayerLabel = (sourceId, map, config, sourceLayer) => {
+  if (typeof config === "string") {
+    config = JSON.parse(config);
+  }
   const { paint, layout, minZoom, maxZoom } = formatStyle(config);
   const layerId = sourceId + "-label";
   if (hasLayer(map, layerId)) {

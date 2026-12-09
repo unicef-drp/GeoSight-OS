@@ -52,7 +52,7 @@ export const IndicatorRequest = memo(
   }: Props) => {
     const dispatch = useDispatch();
 
-    const isUsingConceptUUID = useSelector(isProjectUsingConceptUUID());
+    const isUsingConceptUUID = useSelector(isProjectUsingConceptUUID);
 
     // @ts-ignore
     const prevState = useRef();
@@ -211,9 +211,14 @@ export const IndicatorRequest = memo(
         (async () => {
           try {
             resolve(
-              await indicator.valueLatest({ ...params }, (progress: any) => {
-                onProgress(progress);
-              }),
+              await indicator.valueLatest(
+                { ...params },
+                (progress: any) => {
+                  onProgress(progress);
+                },
+                undefined,
+                isUsingConceptUUID,
+              ),
             );
           } catch (error) {
             reject(error);

@@ -14,9 +14,13 @@ __author__ = 'irwan@kartoza.com'
 __date__ = '05/03/2025'
 __copyright__ = ('Copyright 2025, Unicef')
 
-from rest_framework.exceptions import PermissionDenied
-from django.db.models import OuterRef, Subquery, Sum, Min, Max, Avg, Count
-from django.db.models.functions import ExtractDay, ExtractMonth, ExtractYear
+from rest_framework.exceptions import PermissionDenied, ValidationError
+from django.db.models import (
+    F, OuterRef, Subquery, Sum, Min, Max, Avg, Count
+)
+from django.db.models.functions import (
+    Coalesce, ExtractDay, ExtractMonth, ExtractYear
+)
 from django.http import HttpResponseBadRequest
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework.decorators import action
@@ -27,6 +31,34 @@ from geosight.data.models import Indicator
 
 class IndicatorValueApiUtilities:
     """Indicator value api utilities."""
+
+    # Fields that can be used in ``group_by`` of the statistic action.
+    statistic_group_by_fields = {
+        'indicator_id', 'indicator_shortcode', 'indicator_name',
+        'geom_id', 'date', 'value_str',
+        'entity_id', 'entity_name', 'admin_level', 'concept_uuid',
+        'country_id', 'country_name', 'country_geom_id',
+        'country_concept_uuid',
+    }
+
+    def _validate_group_by(self, group_fields):
+        """
+        Validate fields of ``group_by`` against the allowed fields.
+
+        :param group_fields: Fields requested in ``group_by``.
+        :type group_fields: list[str]
+        :raises ValidationError: If any field is not allowed.
+        """
+        invalid_fields = [
+            field for field in group_fields
+            if field not in self.statistic_group_by_fields
+        ]
+        if invalid_fields:
+            raise ValidationError(
+                f'Invalid group_by fields: {", ".join(invalid_fields)}. '
+                f'Allowed: '
+                f'{", ".join(sorted(self.statistic_group_by_fields))}'
+            )
 
     def check_indicators_permissions(self):
         """Return indicators by parameters.
@@ -257,12 +289,20 @@ class IndicatorValueApiUtilities:
             Comma-separated list of aggregation functions to apply.
             Valid values are ``min``, ``max``, and ``avg``.
             Defaults to ``min,max,avg``.
+        :query string latest_value:
+            If set, use only the latest value of each geometry.
+        :query string latest_value_by:
+            ``concept_uuid``: with ``latest_value``, use only the latest
+            value of each place, across the versions of its boundary
+            (ucodes sharing the concept uuid). On the same date, the
+            newer version wins.
 
         :return: A JSON response containing the requested statistics.
         :rtype: rest_framework.response.Response
 
         :status 200: Successfully returns the requested aggregations.
-        :status 400: If ``keys`` is missing, empty, or contains invalid values.
+        :status 400: If ``keys`` is missing, empty, or contains invalid values,
+            or if ``latest_value_by`` is not ``concept_uuid``.
         """
         default_methods = ['min', 'max', 'avg']
         keys = request.GET.get(
@@ -277,9 +317,29 @@ class IndicatorValueApiUtilities:
 
         query = self.get_queryset()
 
+        latest_value_by = request.GET.get('latest_value_by', None)
+        if latest_value_by and latest_value_by != 'concept_uuid':
+            return HttpResponseBadRequest(
+                f'latest_value_by {latest_value_by} is not recognized. '
+                f'latest_value_by: concept_uuid'
+            )
+
         # Use latest value if latest_value is true
         latest_value = request.GET.get('latest_value', False)
-        if latest_value:
+        if latest_value and latest_value_by:
+            # One latest value per place: the versions of a boundary
+            # share the concept uuid. Same date: the newer version wins.
+            query = query.annotate(
+                place=Coalesce('concept_uuid', 'geom_id')
+            )
+            latest_pk = query.filter(
+                place=OuterRef('place'),
+                indicator_id=OuterRef('indicator_id')
+            ).order_by(
+                '-date', F('entity_start_date').desc(nulls_last=True), '-id'
+            ).values('pk')[:1]
+            query = query.filter(pk=Subquery(latest_pk))
+        elif latest_value:
             latest_pk = query.filter(
                 geom_id=OuterRef('geom_id'),
                 indicator_id=OuterRef('indicator_id')
@@ -316,6 +376,7 @@ class IndicatorValueApiUtilities:
         group_by = request.GET.get('group_by', None)
         if group_by:
             group_fields = group_by.replace(' ', '').split(',')
+            self._validate_group_by(group_fields)
             query = query.order_by().values(
                 *group_fields
             ).annotate(**aggregation_dict)

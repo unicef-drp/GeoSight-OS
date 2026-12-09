@@ -32,12 +32,13 @@ export const ReferenceLayerFilterCentroid = forwardRef(
     // @ts-ignore
     const filteredGeometries = useSelector((state) => state.filteredGeometries);
     // @ts-ignore
-    const geomFieldOnVectorTile = useSelector(isProjectUsingConceptUUID())
+    const geomFieldOnVectorTile = useSelector(isProjectUsingConceptUUID)
       ? "concept_uuid"
       : "ucode";
 
     /*** UPDATE FILTER OF LAYER */
     const updateFilter = () => {
+      if (!map) return;
       const codes = filteredGeometries;
       if (hasLayer(map, INDICATOR_LABEL_ID)) {
         if (codes) {
@@ -63,13 +64,34 @@ export const ReferenceLayerFilterCentroid = forwardRef(
 
       // LOG THE LABELS
       if (IS_DEBUG) {
-        setTimeout(function () {
-          if (!hasLayer(map, INDICATOR_LABEL_ID)) {
+        setTimeout(async function () {
+          try {
+            if (!hasLayer(map, INDICATOR_LABEL_ID)) {
+              return;
+            }
+          } catch (err) {
             return;
           }
-          const features = map.queryRenderedFeatures({
-            layers: [INDICATOR_LABEL_ID],
-          });
+
+          // Return all labels
+          const source = map.getSource(
+            INDICATOR_LABEL_ID,
+          ) as maplibregl.GeoJSONSource;
+          let features: any[];
+          try {
+            const data = (await source.getData()) as any;
+            features = data?.features ?? [];
+          } catch (err) {
+            return;
+          }
+          // Apply the same filter as the layer
+          if (codes) {
+            features = features.filter((feature) =>
+              codes.includes(feature.properties?.[geomFieldOnVectorTile]),
+            );
+          }
+
+          // Create output
           const output = features
             .sort((a, b) => {
               try {
@@ -88,7 +110,7 @@ export const ReferenceLayerFilterCentroid = forwardRef(
               feature.properties.value,
             ]);
 
-          Logger.log("LABEL_GEOM:", output);
+          Logger.log("LABEL_GEOM-" + map.getContainer().id + ":", output);
         }, 500);
       }
     };

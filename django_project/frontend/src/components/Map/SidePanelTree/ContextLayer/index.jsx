@@ -383,17 +383,21 @@ export default function SidePanelTreeView({
                   </span>
                 }
               />
-              {treeData.data?.legend && selected.indexOf(nodesDataId) >= 0 ? (
-                <div
-                  dangerouslySetInnerHTML={{ __html: treeData.data?.legend }}
-                ></div>
-              ) : (
-                ""
-              )}
-              {treeData.data.related_table &&
-              selected.indexOf(nodesDataId) >= 0 ? (
-                <SidePanelSlicers data={treeData.data} />
-              ) : null}
+              {selected.indexOf(nodesDataId) >= 0 &&
+                (treeData.data?.legend || treeData.data.related_table) && (
+                  <div className="item-tree-layer-content">
+                    {treeData.data?.legend && (
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: treeData.data?.legend,
+                        }}
+                      ></div>
+                    )}
+                    {treeData.data.related_table && (
+                      <SidePanelSlicers data={treeData.data} />
+                    )}
+                  </div>
+                )}
             </div>
           ) : groupSelectable ? (
             <FormControlLabel
@@ -438,41 +442,45 @@ export default function SidePanelTreeView({
 
   return (
     <div className="TreeView">
-      {nodes.length > 0 ? (
-        <>
-          <Paper
-            component="form"
-            sx={{
-              p: "2px 4px",
-              display: "flex",
-              alignItems: "center",
-              width: "100%",
-            }}
-          >
-            <FilterLayer
-              placeholder={props.placeholder}
-              inputChanged={(input) => setFilterText(input)}
+      <>
+        <Paper
+          component="form"
+          sx={{
+            p: "2px 4px",
+            display: "flex",
+            alignItems: "center",
+            width: "100%",
+          }}
+        >
+          <FilterLayer
+            placeholder={props.placeholder}
+            inputChanged={(input) => setFilterText(input)}
+          />
+        </Paper>
+        {nodes.length > 0 ? (
+          <>
+            <TreeView
+              aria-label="rich object"
+              ref={layerGroupListRef}
+              defaultCollapseIcon={<ExpandMoreIcon />}
+              expanded={groups.filter(
+                (group) => !unexpandedGroups.includes(group),
+              )}
+              onNodeToggle={handleToggle}
+              onNodeSelect={handleSelect}
+              defaultExpandIcon={<ExpandLessIcon />}
+              sx={{ flexGrow: 1, maxWidth: "100%", paddingRight: "1em" }}
+            >
+              {nodes.map((treeData) => renderTree(treeData))}
+            </TreeView>
+            <GlobalIndicatorLayerTransparency
+              transparencyKey={"contextLayer"}
             />
-          </Paper>
-          <TreeView
-            aria-label="rich object"
-            ref={layerGroupListRef}
-            defaultCollapseIcon={<ExpandMoreIcon />}
-            expanded={groups.filter(
-              (group) => !unexpandedGroups.includes(group),
-            )}
-            onNodeToggle={handleToggle}
-            onNodeSelect={handleSelect}
-            defaultExpandIcon={<ExpandLessIcon />}
-            sx={{ flexGrow: 1, maxWidth: "100%", paddingRight: "1em" }}
-          >
-            {nodes.map((treeData) => renderTree(treeData))}
-          </TreeView>
-          <GlobalIndicatorLayerTransparency transparencyKey={"contextLayer"} />
-        </>
-      ) : (
-        <div className="NoData">No context layers available</div>
-      )}
+          </>
+        ) : (
+          <div className="NoData">No context layers available</div>
+        )}
+      </>
     </div>
   );
 }

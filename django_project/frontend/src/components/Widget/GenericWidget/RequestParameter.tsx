@@ -38,7 +38,7 @@ export interface Props {
 export default function RequestParameter({ widget, setParameter }: Props) {
   const { config } = widget;
 
-  const isUsingConceptUUID = useSelector(isProjectUsingConceptUUID());
+  const isUsingConceptUUID = useSelector(isProjectUsingConceptUUID);
 
   // @ts-ignore
   const referenceLayers = useSelector((state) => state.map?.referenceLayers);
@@ -109,6 +109,10 @@ export default function RequestParameter({ widget, setParameter }: Props) {
             (country: CountryDatasetView) => country.concept_uuid,
           );
       }
+    }
+    // One latest value per place (concept uuid), across boundary versions
+    if (isUsingConceptUUID) {
+      params["latest_value_by"] = "concept_uuid";
     }
     // --------------------------------
     if (unitParameterUsed.geographic_units.length > 0) {

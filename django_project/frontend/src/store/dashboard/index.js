@@ -34,6 +34,7 @@ import Indicators from "./reducers/indicators/actions";
 import IndicatorsData from "./reducers/indicatorsData/actions";
 import IndicatorsMetadata from "./reducers/indicatorsMetadata/actions";
 import IndicatorLayerMetadata from "./reducers/indicatorLayerMetadata/actions";
+import IndicatorLayersData from "./reducers/indicatorLayersData/actions";
 import Map from "./reducers/map/actions";
 import MapGeometryValue from "./reducers/mapGeometryValue/actions";
 import MapMode from "./reducers/mapMode/actions";
@@ -42,8 +43,6 @@ import ReferenceLayerData from "./reducers/referenceLayerData/actions";
 import RelatedTable from "./reducers/relatedTable/actions";
 import RelatedTableData from "./reducers/relatedTableData/actions";
 import SelectedAdminLevel from "./reducers/selectedAdminLevel/actions";
-import SelectedIndicatorLayer from "./reducers/selectedIndicatorLayer/actions";
-import SelectedIndicatorSecondLayer from "./reducers/selectedIndicatorSecondLayer/actions";
 import SelectedBookmark from "./reducers/selectedBookmark/actions";
 import SelectedGlobalTime from "./reducers/selectedGlobalTime/actions";
 import SelectedGlobalTimeConfig from "./reducers/selectedGlobalTimeConfig/actions";
@@ -71,6 +70,7 @@ const Actions = {
   IndicatorsData,
   IndicatorsMetadata,
   IndicatorLayerMetadata,
+  IndicatorLayersData,
   Map,
   MapMode,
   MapGeometryValue,
@@ -79,8 +79,6 @@ const Actions = {
   ReferenceLayer,
   ReferenceLayerData,
   SelectedAdminLevel,
-  SelectedIndicatorLayer,
-  SelectedIndicatorSecondLayer,
   SelectedBookmark,
   SelectedGlobalTime,
   SelectedGlobalTimeConfig,

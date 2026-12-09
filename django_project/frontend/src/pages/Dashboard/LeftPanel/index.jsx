@@ -22,7 +22,6 @@ import { useDispatch, useSelector } from "react-redux";
 import Box from "@mui/material/Box";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
-import MenuBookIcon from "@mui/icons-material/MenuBook";
 import { useTranslation } from "react-i18next";
 
 import { Actions } from "../../../store/dashboard";
@@ -33,17 +32,20 @@ import IndicatorLayersAccordion from "./IndicatorLayers";
 import RelatedTables from "./RelatedTable";
 import FiltersAccordion from "./Filters";
 import StoryMap from "./StoryMap";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
 import {
+  FilterIcon,
   LayerIcon,
-  TuneIcon,
   VisibilityIcon,
   VisibilityOffIcon,
 } from "../../../components/Icons";
 import TabPanel, { tabProps } from "../../../components/Tabs/index";
 import { EmbedConfig } from "../../../utils/embed";
 import {
-  isContextLayerContentVisible, isFilterContentVisible,
-  isIndicatorLayerContentVisible, isStoryMapEnabled,
+  isContextLayerContentVisible,
+  isFilterContentVisible,
+  isIndicatorLayerContentVisible,
+  isStoryMapEnabled,
 } from "../../../selectors/dashboard";
 
 import "./style.scss";
@@ -61,13 +63,16 @@ export function ContextLayerVisibility() {
     e.stopPropagation();
     dispatch(Actions.Map.showHideContextLayer(!contextLayersShow));
   };
+  const props = {
+    className: "MuiTab-iconWrapper LayerVisibilityToggle",
+    "data-testid": "context-layers-visibility",
+    "data-visible": contextLayersShow ? "true" : "false",
+    onClick: handleVisibility,
+  };
   return contextLayersShow ? (
-    <VisibilityIcon className="MuiTab-iconWrapper" onClick={handleVisibility} />
+    <VisibilityIcon {...props} />
   ) : (
-    <VisibilityOffIcon
-      className="MuiTab-iconWrapper"
-      onClick={handleVisibility}
-    />
+    <VisibilityOffIcon {...props} />
   );
 }
 
@@ -83,31 +88,34 @@ export function IndicatorsVisibility() {
     dispatch(Actions.Map.showHideIndicator(!indicatorShow));
   };
 
+  const props = {
+    className: "MuiTab-iconWrapper LayerVisibilityToggle",
+    "data-testid": "indicators-visibility",
+    "data-visible": indicatorShow ? "true" : "false",
+    onClick: handleVisibility,
+  };
   return indicatorShow ? (
-    <VisibilityIcon className="MuiTab-iconWrapper" onClick={handleVisibility} />
+    <VisibilityIcon {...props} />
   ) : (
-    <VisibilityOffIcon
-      className="MuiTab-iconWrapper"
-      onClick={handleVisibility}
-    />
+    <VisibilityOffIcon {...props} />
   );
 }
+
+/** Keys of the left panel tabs; also used for the tab ids. */
+export const LEFT_PANEL_TAB = {
+  LAYERS: "Layers",
+  FILTERS: "Filters",
+  STORY: "Story",
+};
 
 /**
  * Left panel.
  */
-export default function LeftPanel({
-  leftExpanded,
-  selectedTab,
-  setSelectedTab,
-}) {
-  const { t } = useTranslation();
-  const indicatorLayerVisible = useSelector(isIndicatorLayerContentVisible());
-  const contextLayerContentVisible = useSelector(
-    isContextLayerContentVisible(),
-  );
-  const filterVisible = useSelector(isFilterContentVisible());
-  const storyVisible = useSelector(isStoryMapEnabled());
+export default function LeftPanel({ leftExpanded, selectedTab, setSelectedTab }) {
+  const indicatorLayerVisible = useSelector(isIndicatorLayerContentVisible);
+  const contextLayerContentVisible = useSelector(isContextLayerContentVisible);
+  const filterVisible = useSelector(isFilterContentVisible);
+  const storyVisible = useSelector(isStoryMapEnabled);
   const state = leftExpanded ? LEFT : RIGHT;
   const showLayerTab =
     !!EmbedConfig().layer_tab &&
@@ -116,43 +124,45 @@ export default function LeftPanel({
   const [tab2Value, setTab2Value] = React.useState(
     indicatorLayerVisible ? 1 : 0,
   );
+  const { t } = useTranslation();
+
   const tabs = [];
   if (showLayerTab) {
     tabs.push({
-      key: "layers",
+      key: LEFT_PANEL_TAB.LAYERS,
+      className: "layers-tab",
       label: t("dashboardPage.layers"),
       icon: <LayerIcon />,
     });
   }
   if (showFilterTab) {
     tabs.push({
-      key: "filters",
+      key: LEFT_PANEL_TAB.FILTERS,
+      className: "filters-tab",
       label: t("dashboardPage.filters"),
-      icon: <TuneIcon />,
+      icon: <FilterIcon />,
     });
   }
   if (storyVisible) {
     tabs.push({
-      key: "story",
+      key: LEFT_PANEL_TAB.STORY,
+      className: "story-tab",
       label: "Story",
       icon: <MenuBookIcon />,
     });
   }
+  const tabKeys = tabs.map((tab) => tab.key).join(",");
+
+  // Select the first available tab when the selected one is not available.
+  React.useEffect(() => {
+    if (tabs.length && !tabs.find((tab) => tab.key === selectedTab)) {
+      setSelectedTab(tabs[0].key);
+    }
+  }, [selectedTab, tabKeys]);
 
   const handleChangeTab2 = (event, newValue) => {
     setTab2Value(newValue);
   };
-
-  React.useEffect(() => {
-    if (!tabs.find((tab) => tab.key === selectedTab) && tabs.length) {
-      setSelectedTab(tabs[0].key);
-    }
-  }, [selectedTab, tabs]);
-
-  if (!tabs.length) {
-    return null;
-  }
-
   const className = `dashboard__panel dashboard__left_side ${state}`;
   const classNameWrapper = `dashboard__content-wrapper`;
   return (
@@ -176,7 +186,7 @@ export default function LeftPanel({
                   <Tab
                     key={tab.key}
                     value={tab.key}
-                    className={`${tab.key}-tab`}
+                    className={tab.className}
                     label={tab.label}
                     icon={tab.icon}
                     iconPosition="start"
@@ -188,73 +198,75 @@ export default function LeftPanel({
           )}
           <TabPanel
             value={selectedTab}
-            index={"layers"}
+            index={LEFT_PANEL_TAB.LAYERS}
             className={"sidepanel-tab layers-tab"}
           >
-            {showLayerTab ? (
-              <>
-                <Box sx={{ width: "100%" }}>
-                  {indicatorLayerVisible && contextLayerContentVisible && (
-                    <Box
-                      sx={{ borderBottom: 1, borderColor: "divider" }}
-                      className={"layers-tab-container"}
-                    >
-                      <Tabs
-                        value={tab2Value}
-                        onChange={handleChangeTab2}
-                        aria-label="basic tabs example"
-                      >
-                        <Tab
-                          label={t("dashboardPage.contextLayers")}
-                          icon={<ContextLayerVisibility />}
-                          iconPosition="end"
-                          {...tabProps(0)}
-                        />
-                        <Tab
-                          label={t("dashboardPage.indicators")}
-                          icon={<IndicatorsVisibility />}
-                          iconPosition="end"
-                          {...tabProps(1)}
-                        />
-                      </Tabs>
-                    </Box>
-                  )}
-                  {contextLayerContentVisible && (
-                    <TabPanel
-                      value={tab2Value}
-                      index={0}
-                      className={"sidepanel-tab layers-panel"}
-                    >
-                      <ContextLayersAccordion />
-                    </TabPanel>
-                  )}
-                  <TabPanel
+            <Box sx={{ width: "100%" }}>
+              {indicatorLayerVisible && contextLayerContentVisible && (
+                <Box
+                  sx={{ borderBottom: 1, borderColor: "divider" }}
+                  className={"layers-tab-container"}
+                >
+                  <Tabs
                     value={tab2Value}
-                    index={1}
-                    className={"sidepanel-tab layers-panel"}
+                    onChange={handleChangeTab2}
+                    aria-label="basic tabs example"
                   >
-                    <IndicatorLayersAccordion />
-                  </TabPanel>
+                    <Tab
+                      label={t("dashboardPage.contextLayers")}
+                      icon={<ContextLayerVisibility />}
+                      iconPosition="end"
+                      {...tabProps("context-layer")}
+                    />
+                    <Tab
+                      label={t("dashboardPage.indicators")}
+                      icon={<IndicatorsVisibility />}
+                      iconPosition="end"
+                      {...tabProps("indicator")}
+                    />
+                  </Tabs>
                 </Box>
-                <Indicators />
-                <RelatedTables />
-              </>
-            ) : null}
+              )}
+              {contextLayerContentVisible && (
+                <TabPanel
+                  id={"context-layer-tab-panel"}
+                  value={tab2Value}
+                  index={0}
+                  className={"sidepanel-tab layers-panel"}
+                >
+                  <ContextLayersAccordion />
+                </TabPanel>
+              )}
+              <TabPanel
+                id={"indicator-tab-panel"}
+                value={tab2Value}
+                index={1}
+                className={"sidepanel-tab layers-panel"}
+              >
+                <IndicatorLayersAccordion />
+              </TabPanel>
+            </Box>
+            <Indicators />
+            <RelatedTables />
           </TabPanel>
           <TabPanel
+            id={"filter-tab-panel"}
             value={selectedTab}
-            index={"filters"}
+            index={LEFT_PANEL_TAB.FILTERS}
             className={"sidepanel-tab filters-tab-content"}
           >
-            {showFilterTab ? <FiltersAccordion /> : null}
+            <FiltersAccordion />
           </TabPanel>
-          <TabPanel
-            value={selectedTab}
-            index={"story"}
-            className={"sidepanel-tab story-tab-content"}
-          >
-            {storyVisible ? <StoryMap isActive={selectedTab === "story"} /> : null}
-          </TabPanel>
+          {storyVisible && (
+            <TabPanel
+              id={"story-tab-panel"}
+              value={selectedTab}
+              index={LEFT_PANEL_TAB.STORY}
+              className={"sidepanel-tab story-tab-content"}
+            >
+              <StoryMap isActive={selectedTab === LEFT_PANEL_TAB.STORY} />
+            </TabPanel>
+          )}
         </Box>
       </div>
     </section>

@@ -1,20 +1,34 @@
 import { expect } from "@playwright/test";
 
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
+
 export const layer1 = 'Sample Indicator A'
 export const layer2 = 'Sample Indicator B'
 export const kenyaLayer = 'Kenya Indicator A'
 export const contextLayer = 'Somalia sample context layer'
 
 export const selection = async (page) => {
+  // Wait until the project has applied its default selection
+  await expect(page.getByLabel(layer1)).toBeChecked();
+  await expect(page.locator('.MapLegendSectionTitle')).toContainText(layer1);
+
   // Change the context layers
   await page.getByRole('tab', { name: 'Context Layers' }).click();
   await page.getByLabel(contextLayer).click();
+  await expect(page.getByLabel(contextLayer)).toBeChecked();
   await page.getByRole('tab', { name: 'Indicators' }).click();
 
   // Check the label
+  // Each step waits for the previous one to take effect; compare mode
+  // starts from the current layer, so it must be layer2 by then.
   await page.getByLabel(layer2).click();
+  await expect(page.getByLabel(layer2)).toBeChecked();
+  await expect(page.locator('.MapLegendSectionTitle')).toContainText(layer2);
   await page.getByTitle('Turn on compare Layers').click();
+  await expect(page.getByTitle('Turn off compare Layers')).toBeVisible();
   await page.getByLabel(kenyaLayer).click();
+  await expect(page.getByLabel(kenyaLayer)).toBeChecked();
+  await expect(page.getByLabel(layer2)).toBeChecked();
   await page.getByRole('tab', { name: 'Filters' }).click();
   await page.getByRole('button', { name: 'Indicator A above X% Delete' }).getByRole('checkbox').check();
   await page.getByRole('tab', { name: 'Layers' }).click();
@@ -87,7 +101,7 @@ export const defaultCheck = async (page) => {
   // Check context layers
   await page.getByRole('tab', { name: 'Context Layers' }).click();
   await expect(page.getByLabel(contextLayer)).not.toBeChecked();
-  await expect(page.getByText('Sample ArcGIS layer')).not.toBeVisible();
+  await expect(page.locator('.RightSection').getByText('Sample ArcGIS layer')).not.toBeVisible();
   await page.getByRole('tab', { name: 'Indicators' }).click();
 }
 
@@ -144,6 +158,53 @@ export const defaultBookmark = async (page) => {
   // Check context layers
   await page.getByRole('tab', { name: 'Context Layers' }).click();
   await expect(page.getByLabel(contextLayer)).toBeChecked();
-  await expect(page.getByText('Sample ArcGIS layer')).toBeVisible();
+  await expect(page.locator('.RightSection').getByText('Sample ArcGIS layer')).toBeVisible();
   await page.getByRole('tab', { name: 'Indicators' }).click();
+}
+
+export const createBookmark = async (page, name) => {
+  await page.getByTitle('Bookmark').locator('a').click();
+  await page.getByRole('button', { name: 'Save As...' }).click();
+  await page.getByLabel('Bookmark Name').fill(name);
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.locator('.MuiBackdrop-root').first().click();
+}
+
+/** Delete bookmarks with this name left over from a failed earlier try. */
+export const deleteBookmarkIfExists = async (page, name) => {
+  await page.getByTitle('Bookmark').locator('a').click();
+  await expect(page.locator('.BookmarkComponent .Body')).not.toContainText('Loading');
+  const rows = page.locator('.Bookmark').filter({ has: page.getByText(name, { exact: true }) });
+  let count = await rows.count();
+  while (count > 0) {
+    page.once('dialog', dialog => dialog.accept());
+    await rows.first().locator('.DeleteIcon').click();
+    await expect(rows).toHaveCount(count - 1);
+    count = await rows.count();
+  }
+  await page.locator('.MuiBackdrop-root').first().click();
+}
+
+export const selectBookmark = async (page, name = 'Default') => {
+  await page.getByTitle('Bookmark').locator('a').click();
+  await page.getByText(name).click();
+  await page.locator('.MuiBackdrop-root').first().click();
+}
+
+export const deleteBookmark = async (page, name) => {
+  // Delete the bookmark and it will back to default
+  page.once('dialog', async dialog => {
+    // Verify Dialog Message
+    await expect(dialog.message()).toContain(`Are you sure you want to delete ${name}?`);
+
+    //Click on OK Button
+    await dialog.accept();
+  });
+  await page.getByTitle('Bookmark').locator('a').click();
+  await page.locator('.Bookmark  .DeleteIcon').click();
+
+  // Default
+  await delay(1000)
+  await page.locator('.MuiBackdrop-root').first().click();
+  await defaultCheck(page)
 }

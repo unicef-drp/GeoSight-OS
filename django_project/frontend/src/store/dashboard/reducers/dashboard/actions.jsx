@@ -88,6 +88,12 @@ function receive(data, error = null) {
       data.indicatorLayers = data.indicator_layers;
       const embedConfig = EmbedConfig();
       data.indicatorLayers.map((layer) => {
+        if (layer.name === null) {
+          layer.name = "";
+        }
+        if (layer.description === null) {
+          layer.description = "";
+        }
         if (!layer.data_fields) {
           layer.data_fields = dataFieldsDefault();
         }
@@ -106,12 +112,21 @@ function receive(data, error = null) {
 
     if (!data.contextLayers) {
       data.contextLayers = data.context_layers.map((layer) => {
-        layer.contextLayerName = layer.name;
-        layer.name = layer.layer_name || layer.contextLayerName;
-
-        layer.contextLayerDescription = layer.description;
-        layer.description =
-          layer.layer_description || layer.contextLayerDescription;
+        if (layer.name === null) {
+          layer.name = "";
+        }
+        if (layer.description === null) {
+          layer.description = "";
+        }
+        if (layer.layer_name && layer.override_layer_name === undefined) {
+          layer.override_layer_name = true;
+        }
+        if (
+          layer.layer_description &&
+          layer.override_layer_description === undefined
+        ) {
+          layer.override_layer_description = true;
+        }
         return layer;
       });
       delete data.context_layers;
@@ -158,6 +173,21 @@ function receive(data, error = null) {
       data.show_map_toolbar = true;
     }
 
+    // ------------------------------
+    // This is for the patch from old key name
+    // Check if it contains "SDMX layer", exclude SDMX layer creation
+    // If not contains "SDMX layer", rename "SDMX layer creation" to it
+    const OLD_SDMX_KEY = "SDMX layer creation";
+    const NEW_SDMX_KEY = Variables.DASHBOARD.TOOL.SDMX_LAYER_CREATION;
+    const newSdmxTool = data.tools.find((tool) => tool.name === NEW_SDMX_KEY);
+    const oldSdmxTool = data.tools.find((tool) => tool.name === OLD_SDMX_KEY);
+    if (!newSdmxTool && oldSdmxTool) {
+      oldSdmxTool.name = NEW_SDMX_KEY;
+    }
+    // Delete SDMX layer creation
+    data.tools = data.tools.filter((tool) => tool.name !== OLD_SDMX_KEY);
+    // ------------------------------
+
     // DASHBOARD TOOLS
     // Adding default tools
     [
@@ -175,6 +205,8 @@ function receive(data, error = null) {
       [Variables.DASHBOARD.TOOL.SPATIAL_BOOKMARK, true],
       [Variables.DASHBOARD.TOOL.BACK_TO_HOME, true],
       [Variables.DASHBOARD.TOOL.COMPOSITE_INDEX_LAYER, false],
+      [Variables.DASHBOARD.TOOL.SDMX_LAYER_CREATION, false],
+      [Variables.DASHBOARD.TOOL.SIDE_BY_SIDE_VIEW, false],
     ].map((tool) => {
       toolDefaults(data.tools, tool[0], tool[1]);
     });

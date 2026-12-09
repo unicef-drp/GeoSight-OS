@@ -224,7 +224,9 @@ class Dashboard(
             # If it does not have icon, just save*
             super().save(*args, **kwargs)
 
-    def save_relations(self, data, files=None, is_create=False):  # noqa DOC202
+    def save_relations(  # noqa DOC202
+            self, data, user=None, files=None, is_create=False
+    ):
         """
         Save all related data and relationships for a dashboard instance.
 
@@ -243,6 +245,16 @@ class Dashboard(
             relationships, including widgets, indicators, basemaps,
             context layers, related tables, and permissions.
         :type data: dict
+
+        :param user:
+            The user who saves the dashboard. The ``permission`` block in
+            ``data`` is applied only if this user has share permission;
+            without a user it is never applied.
+        :type user: User
+
+        :param files:
+            Uploaded files from the request, e.g. story page thumbnails.
+        :type files: MultiValueDict or dict or None
 
         :param is_create:
             Optional flag to indicate if this call is during a
@@ -271,13 +283,8 @@ class Dashboard(
             IndicatorStyleType
         )
 
-        if data.get('permission', None):
-            self.permission.update(data['permission'])
-
-        # BASEMAPS
-        widgets_new = self.save_widgets(data['widgets'])
-        widgets_structure = data['widgets_structure']
-        self.widgets_new = update_structure(widgets_structure, widgets_new)
+        # Sharing changes need share permission.
+        self.permission.update_from_request_data(data, user)
 
         # STORIES
         stories_new = self.save_stories(
@@ -531,6 +538,11 @@ class Dashboard(
             # This is for indicators
             model.name = layer_data.get('name', '')
             model.description = layer_data.get('description', '')
+            model.override_name = layer_data.get('override_name', False)
+            model.source = layer_data.get('source', False)
+            model.override_description = layer_data.get(
+                'override_description', False
+            )
             model.multi_indicator_mode = layer_data.get(
                 'multi_indicator_mode', 'Chart'
             )
@@ -638,6 +650,15 @@ class Dashboard(
             obj.visible_by_default = tool['visible_by_default']
             obj.config = tool.get('config', None)
             obj.save()
+
+        # --------------------------------
+        # WIDGETS
+        # --------------------------------
+        widgets_new = self.save_widgets(data['widgets'], indicator_layers_new)
+        widgets_structure = data['widgets_structure']
+        self.widgets_new = update_structure(widgets_structure, widgets_new)
+
+        # Save the dashboard
         self.save()
 
     def save_relation(self, ModelClass, ObjectClass, modelQuery, inputData):
@@ -715,6 +736,15 @@ class Dashboard(
             # Context layer
             model.layer_name = data.get('layer_name', None)
             model.layer_description = data.get('layer_description', None)
+            model.override_layer_name = data.get('override_layer_name', False)
+            model.override_layer_description = data.get(
+                'override_layer_description', False
+            )
+            model.override_name = data.get('override_name', False)
+            model.override_description = data.get(
+                'override_description', False
+            )
+
             model.override_style = data.get('override_style', False)
             model.override_label = data.get('override_label', False)
             model.override_field = data.get('override_field', False)
@@ -736,7 +766,7 @@ class Dashboard(
             ids_new[data.get('id', 0)] = data['id']
         return ids_new
 
-    def save_widgets(self, widget_data):
+    def save_widgets(self, widget_data, indicator_layers_new):
         """
         Save or update dashboard widgets from the provided data.
 
@@ -759,6 +789,9 @@ class Dashboard(
                 - type (str): Widget type
                 - config (dict): Configuration options
         :type widget_data: list[dict]
+        :param indicator_layers_new:
+            Mapping indicator layer with key is old id and value is new id.
+        :type indicator_layers_new: dict
 
         :return:
             A mapping of original widget IDs (or 0 for new ones)
@@ -793,6 +826,13 @@ class Dashboard(
                 widget.order = order if order else 0
                 widget.visible_by_default = data['visible_by_default']
                 widget.type = data['type']
+
+                try:
+                    data['config']['layer_id'] = indicator_layers_new[
+                        data['config']['layer_id']
+                    ]
+                except Exception:
+                    pass
 
                 # This is config
                 widget.config = data['config']

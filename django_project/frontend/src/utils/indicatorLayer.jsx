@@ -21,11 +21,12 @@ import { getIndicatorDataByLayer, UpdateStyleData } from "./indicatorData";
 
 export const StringType = "String";
 export const SingleIndicatorType = "Single Indicator";
-export const SingleIndicatorTypes = [SingleIndicatorType, "Float"];
+export const SingleIndicatorTypes = [SingleIndicatorType, "Float", "Integer"];
 export const MultiIndicatorType = "Multi Indicator";
 export const DynamicIndicatorType = "Dynamic Indicator";
 export const RelatedTableLayerType = "Related Table";
 export const CompositeIndexLayerType = "Composite Index Layer";
+export const SDMXIndicatorLayerType = "SDMX Indicator Layer";
 
 export const defaultFields = [
   "indicator.name",
@@ -48,9 +49,11 @@ export function indicatorLayerId(indicatorLayer) {
  * Return indicator layers that has behaviour like indicator data
  */
 export function isIndicatorLayerLikeIndicator(indicatorLayer) {
-  return [DynamicIndicatorType, CompositeIndexLayerType].includes(
-    indicatorLayer?.type,
-  );
+  return [
+    DynamicIndicatorType,
+    CompositeIndexLayerType,
+    SDMXIndicatorLayerType,
+  ].includes(indicatorLayer?.type);
 }
 
 /***
@@ -292,7 +295,10 @@ export function getLayerData(
   indicatorLayer,
   referenceLayer,
   ignoreRT,
+  indicatorLayersData,
 ) {
+  if (!indicatorLayer) return [];
+
   const data = [];
   indicatorLayer.indicators?.map((indicator) => {
     const indicatorData = getIndicatorDataByLayer(
@@ -305,6 +311,15 @@ export function getLayerData(
       data.push(indicatorData);
     }
   });
+  const indicatorData = getIndicatorDataByLayer(
+    indicatorLayer.id,
+    indicatorLayersData,
+    indicatorLayer,
+    referenceLayer,
+  );
+  if (indicatorData) {
+    data.push(indicatorData);
+  }
   if (indicatorsData[indicatorLayerId(indicatorLayer)]) {
     data.push(indicatorsData[indicatorLayerId(indicatorLayer)]);
   }
@@ -341,6 +356,7 @@ export function getLayerDataCleaned(
   filteredGeometries,
   referenceLayer,
   adminLevel,
+  indicatorLayersData,
 ) {
   indicatorsData = dictDeepCopy(indicatorsData);
   relatedTableData = dictDeepCopy(relatedTableData);
@@ -350,6 +366,7 @@ export function getLayerDataCleaned(
     indicatorLayer,
     referenceLayer,
     true,
+    indicatorLayersData,
   );
   indicatorLayer.related_tables?.map((obj) => {
     if (relatedTableData[obj.id]) {
@@ -388,6 +405,7 @@ export function allLayerDataIsReady(
   relatedTableData,
   indicatorLayers,
   referenceLayer,
+  indicatorLayersData,
 ) {
   let done = true;
   indicatorLayers.map((indicatorLayer) => {
@@ -396,6 +414,8 @@ export function allLayerDataIsReady(
       relatedTableData,
       indicatorLayer,
       referenceLayer,
+      false,
+      indicatorLayersData,
     ).map((data) => {
       if (data?.fetching) {
         done = false;
@@ -434,9 +454,13 @@ export function dataFieldsDefault() {
  * Return reference layer of indicator layer
  */
 export function referenceLayerIndicatorLayer(referenceLayer, indicatorLayer) {
-  return indicatorLayer?.level_config?.referenceLayer
+  const view = indicatorLayer?.level_config?.referenceLayer
     ? indicatorLayer?.level_config?.referenceLayer
     : referenceLayer;
+  if (view?.is_local) {
+    view.detail_url = `/reference-dataset/${view.identifier}/`;
+  }
+  return view;
 }
 
 /** Return list of indicator by expression */

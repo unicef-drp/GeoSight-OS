@@ -19,9 +19,9 @@
 
 import { Variables } from "../../../../../utils/Variables";
 import { Actions } from "../../../../../store/dashboard";
-import { popupTemplate } from "../../Popup";
+import { popupTemplate } from "../../utils/Popup";
 import EsriData from "../../../../../utils/esri/esri-data";
-import { dictDeepCopy, toJson } from "../../../../../utils/main";
+import { dictDeepCopy, escapeHtml, toJson } from "../../../../../utils/main";
 import { fetchingData } from "../../../../../Requests";
 import { vectorTileLegend } from "../../../../../utils/Legend/VectorTile";
 import { onTouchEvent } from "../../utils";
@@ -171,7 +171,9 @@ export const getLayer = function (
         }
 
         if (field.as_label) {
-          tooltip.push(`<div>${feature.properties[field.name]}</div>`);
+          tooltip.push(
+            `<div>${escapeHtml(feature.properties[field.name])}</div>`,
+          );
         }
       });
 
@@ -220,8 +222,15 @@ export const getLayer = function (
       }
     }
 
+    // The popup template renders values as HTML: escape the text.
+    const popupProperties = {};
+    Object.keys(properties).forEach((key) => {
+      const value = properties[key];
+      popupProperties[key] =
+        value === null || value === undefined ? value : escapeHtml(value);
+    });
     layer.bindPopup(
-      popupTemplate(null, properties, {
+      popupTemplate(null, popupProperties, {
         name: layerData.name,
         color: "#eee",
       }),

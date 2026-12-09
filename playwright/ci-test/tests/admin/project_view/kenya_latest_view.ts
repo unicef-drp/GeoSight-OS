@@ -26,6 +26,7 @@ test.describe('View kenya latest project', () => {
      */
     const name = "Kenya Test"
     const editUrl = `${BASE_URL}/admin/project/kenya-test/edit`
+    await deleteProject(page, name)
     await page.goto('/admin/project/');
 
     // Create project
@@ -85,9 +86,12 @@ test.describe('View kenya latest project', () => {
 
     // Review map
     await page.goto('/project/kenya-test/');
+    // Kenya has a value under KEN_V1 (1) and under KEN_V2 (10), same date.
+    // They are the same place (concept uuid): only the newer version
+    // (KEN_V2 = 10) is used, never the sum of both.
     await expect(page.locator('.IndicatorLegendRow')).toHaveCount(2)
-    await expect(page.locator('.IndicatorLegendRow').nth(0)).toHaveText("1")
-    await expect(page.locator('.widget__content')).toHaveText('1');
+    await expect(page.locator('.IndicatorLegendRow').nth(0)).toHaveText("10")
+    await expect(page.locator('.widget__content')).toHaveText('10');
 
     // --------------------------------
     // Download current dates
@@ -99,10 +103,12 @@ test.describe('View kenya latest project', () => {
         GeographyLevel: 'Level 0',
         IndicatorCode: 'KENYA_A',
         IndicatorName: 'Kenya Indicator A',
-        Value: 1,
+        Value: 10,
         Date: '2025-01-01'
       }
     ]
+    // All history keeps every stored value, the KEN_V1 one included
+    const outputHistory = [{ ...output[0], Value: 1 }]
     {
       let downloadPromise = page.waitForEvent('download');
       await page.getByRole('button', { name: 'Download' }).click();
@@ -156,7 +162,7 @@ test.describe('View kenya latest project', () => {
           await expect(first[field]).toEqual(second[field]);
         }
       }
-      await compare(geojson.features[0].properties, output[0])
+      await compare(geojson.features[0].properties, outputHistory[0])
     }
 
     // ------------------------------------

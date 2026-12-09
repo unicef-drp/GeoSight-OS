@@ -27,3 +27,4 @@ export { default as ProjectOverview } from "./ProjectOverview";
 export { default as SearchGeometryInput } from "./SearchGeometryInput";
 export { default as StoryMapToolbar } from "./StoryMap";
 export { default as ToggleSidePanel } from "./ToggleSidePanel";
+export { default as SDMXLayerCreation } from "./SDMXLayerCreation";
