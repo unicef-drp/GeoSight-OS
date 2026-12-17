@@ -4,11 +4,21 @@ from geosight.h3grid.api import (
     H3IndicatorResolutionsAPI, H3IndicatorValuesAPI
 )
 from geosight.h3grid.api_layers import H3LayerListAPI, H3LayerDetailAPI
+from geosight.h3grid.api_georepo import (
+    H3CountryListAPI, H3CountryOutlineAPI
 from geosight.h3grid.api_project_area import (
     H3LayerAreaAPI, H3ProjectAreaAPI
 )
 
 urlpatterns = [
+    url(
+        r'^h3/countries/$',
+        H3CountryListAPI.as_view(), name='h3-country-list'
+    ),
+    url(
+        r'^h3/countries/outline/$',
+        H3CountryOutlineAPI.as_view(), name='h3-country-outline'
+    ),
     url(r'^h3/layers/$', H3LayerListAPI.as_view(), name='h3-layer-list'),
     url(
         r'^h3/layers/(?P<identifier>[0-9a-fA-F-]{36})/$',

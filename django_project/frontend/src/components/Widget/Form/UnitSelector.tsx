@@ -174,7 +174,7 @@ export function GeographyUnitSeriesConfig({
     useSelector((state) => state.dashboard.data);
   const geometries = useSelector(
     // @ts-ignore
-    (state) => state.datasetGeometries[referenceLayer.identifier],
+    (state) => state.datasetGeometries[referenceLayer?.identifier] ?? {},
   );
 
   // This is for configurations

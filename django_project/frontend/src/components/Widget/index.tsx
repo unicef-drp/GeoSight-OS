@@ -18,14 +18,17 @@
    ========================================================================== */
 
 import React, { Fragment, memo } from "react";
+import { useSelector } from "react-redux";
 
 // Widgets
 import TimeSeriesChartWidgetView from "./TimeSeriesChartWidget/View";
 import SummaryGroupWidgetView from "./WidgetLegacy/SummaryGroupWidget/View";
-import { WidgetType } from "./Definition";
+import { SeriesTypeNone, WidgetType } from "./Definition";
 import { Widget } from "../../types/Widget";
 import WidgetInformation from "./Information";
 import GenericWidgetView from "./GenericWidget/View";
+import { H3_NOT_AVAILABLE } from "./GenericWidget/H3Summary";
+import { isH3ReferenceLayer } from "../../utils/referenceLayer";
 
 import "./style.scss";
 
@@ -36,11 +39,25 @@ export interface WidgetViewProps {
 /** Base widget that handler widget rendering. */
 export const WidgetView = memo(({ data }: WidgetViewProps) => {
   const { name, description, type } = data;
+  const referenceLayer = useSelector(
+    // @ts-ignore
+    (state) => state.dashboard.data?.referenceLayer,
+  );
+  const isH3 = isH3ReferenceLayer(referenceLayer);
 
   /**
    * Render widget by type
    * **/
   function renderWidgetByType() {
+    // H3 layers only support the single-indicator summary for now
+    if (isH3) {
+      const isH3Supported =
+        type === WidgetType.GENERIC_SUMMARY_WIDGET &&
+        data.config?.seriesType === SeriesTypeNone;
+      if (!isH3Supported) {
+        return <div className="error">{H3_NOT_AVAILABLE}</div>;
+      }
+    }
     // render widget by the type
     switch (type) {
       case WidgetType.SUMMARY_WIDGET:

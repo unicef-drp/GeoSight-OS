@@ -149,6 +149,52 @@ class H3AreaApiTest(APITestCase):
                 )
                 self.assertEqual(response.json(), expected)
 
+    def test_widget_values_follow_resolution_date_and_project_area(self):
+        """Widget requests get one as-of value per cell in the project area."""
+        indicator = IndicatorF()
+        url = reverse('h3-indicator-values', args=[indicator.id])
+        for resolution in [5, 7]:
+            cells = [
+                h3.latlng_to_cell(5.15, 46.15, resolution),
+                h3.latlng_to_cell(5.85, 46.85, resolution),
+            ]
+            for geom_id, value in zip(cells, [10, 20]):
+                IndicatorValueF(
+                    indicator=indicator, geom_id=geom_id,
+                    admin_level=resolution, value=value,
+                    date=date(2020, 1, 1)
+                )
+            IndicatorValueF(
+                indicator=indicator, geom_id=cells[0],
+                admin_level=resolution, value=30, date=date(2025, 1, 1)
+            )
+            IndicatorValueF(
+                indicator=indicator,
+                geom_id=h3.latlng_to_cell(3.5, 44.5, resolution),
+                admin_level=resolution, value=1000, date=date(2020, 1, 1)
+            )
+            for year, expected in [(2020, 30), (2025, 50)]:
+                with self.subTest(resolution=resolution, year=year):
+                    response = self.assertRequestGetView(
+                        f'{url}?resolution={resolution}'
+                        f'&date={year}-12-31&project={self.project.id}'
+                        f'&reference_layer={self.layer.identifier}',
+                        200, user=self.admin
+                    )
+                    values = response.json()
+                    self.assertEqual(len(values), 2)
+                    self.assertEqual(
+                        sum(row['value'] for row in values), expected
+                    )
+
+        self.project_area.clip_geometry = LAYER_WKT
+        self.project_area.save()
+        response = self.assertRequestGetView(
+            f'{url}?resolution=7&date=2025-12-31'
+            f'&project={self.project.id}', 200, user=self.admin
+        )
+        self.assertEqual([row['value'] for row in response.json()], [1000])
+
     def test_permissions(self):
         """Indicator and project read permissions are both required."""
         query = f'&project={self.project.id}'

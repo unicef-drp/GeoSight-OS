@@ -69,7 +69,7 @@ const DashboardFormHeaderButtonWithData = ({
 }: ButtonDataProps) => {
   const { t } = useTranslation();
   // @ts-ignore
-  const data = useSelector((state) => state.dashboard?.data[dataKey]);
+  const data = useSelector((state) => state.dashboard?.data?.[dataKey]);
 
   return (
     <div
