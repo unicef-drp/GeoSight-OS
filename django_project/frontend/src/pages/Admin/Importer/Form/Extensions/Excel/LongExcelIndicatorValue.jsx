@@ -53,7 +53,7 @@ export const LongExcelIndicatorValue = forwardRef(
         indicatorList={indicatorList}
         ref={formRef}
       >
-        <BaseExcelForm/>
+        <BaseExcelForm allowCsv={true}/>
       </BaseLongExcelIndicatorValue>
     </Fragment>
   }

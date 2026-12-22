@@ -28,9 +28,22 @@ class IndicatorValueExcelLongFormat(
 
     description = "Import Related Table data from excel in long format."
 
+    # A .csv upload is read the same way as a sheet of an Excel file.
+    supports_csv = True
+
     @staticmethod
-    def attributes_definition(**kwargs) -> List[ImporterAttribute]:
-        """Return attributes of the importer."""
+    def attributes_definition(  # noqa: DOC103
+            **kwargs
+    ) -> List[ImporterAttribute]:
+        """Return attributes of the importer.
+
+        sheet_name is optional here, because a CSV file has no sheets.
+
+        :param kwargs: Passed on to the attribute definitions.
+        :type kwargs: dict
+        :return: The file attributes and the long format attributes.
+        :rtype: List[ImporterAttribute]
+        """
         return BaseExcelFormatImporter.attributes_definition(
-            **kwargs) + IndicatorValueLongFormat.attributes_definition(
-            **kwargs)
+            **{**kwargs, 'sheet_required': False}
+        ) + IndicatorValueLongFormat.attributes_definition(**kwargs)

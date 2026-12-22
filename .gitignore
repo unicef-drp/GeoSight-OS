@@ -53,3 +53,6 @@ deployment/.cache/
 # load-test data
 load-test/data/*
 load-test/output/*
+django_project/load_data/*
+django_project/local_data/h3_r5_school_2025_bad.xlsx
+django_project/local_data/h3_r5_school_2025.xlsx
