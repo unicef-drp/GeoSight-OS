@@ -34,7 +34,13 @@ class IndicatorValueLongFormat(AbstractImporterIndicatorValue, ABC):
 
     @staticmethod
     def attributes_definition(**kwargs) -> List[ImporterAttribute]:
-        """Return attributes of the importer."""
+        """Return attributes of the importer.
+
+        :param **kwargs: Passed on to the parent definition.
+        :type **kwargs: dict
+        :return: The attributes that the importer needs.
+        :rtype: List[ImporterAttribute]
+        """
         from geosight.importer.attribute import ImporterAttributeInputType
         return AbstractImporterIndicatorValue.attributes_definition(
             **kwargs) + [
@@ -64,7 +70,15 @@ class IndicatorValueLongFormat(AbstractImporterIndicatorValue, ABC):
         ]
 
     def get_indicator_from_data(self, data: dict, note: dict):
-        """Get indicator."""
+        """Get indicator.
+
+        :param data: The record.
+        :type data: dict
+        :param note: The notes of the record.
+        :type note: dict
+        :return: The indicator or None, the record and the notes.
+        :rtype: tuple
+        """
         indicator_data_type = self.get_attribute('indicator_data_type')
         if indicator_data_type == IndicatorDataType.BY_VALUE:
             indicator_data_value = self.get_attribute('indicator_data_value')
@@ -99,7 +113,11 @@ class IndicatorValueLongFormat(AbstractImporterIndicatorValue, ABC):
         return None, data, note
 
     def process_data_from_records(self):
-        """Run the import process."""
+        """Run the import process.
+
+        :return: The clean records, their notes, and whether all are valid.
+        :rtype: tuple
+        """
         self._update('Reading data')
 
         ref_layer_identifier = self.importer.reference_layer.identifier
@@ -114,6 +132,10 @@ class IndicatorValueLongFormat(AbstractImporterIndicatorValue, ABC):
         # Save the geocode that is not exist
         checked_geocode = []
         invalid_check_idx = []
+
+        # H3 imports check the whole column with validate_column at the end
+        is_h3 = self.is_h3
+        h3_codes = []
 
         # Save the clean records
         clean_records = []
@@ -170,17 +192,21 @@ class IndicatorValueLongFormat(AbstractImporterIndicatorValue, ABC):
 
             # ----------------------------------------
             # Check admin level
-            try:
-                admin_level = self.get_admin_level_from_data(record)
-                data['admin_level'] = admin_level
-            except KeyError:
-                note['admin_level'] = 'Admin level is required'
-            except ValueError:
-                note['admin_level'] = 'Admin level is not integer'
+            # (H3 imports use the cell's resolution instead)
+            if not is_h3:
+                try:
+                    admin_level = self.get_admin_level_from_data(record)
+                    data['admin_level'] = admin_level
+                except KeyError:
+                    note['admin_level'] = 'Admin level is required'
+                except ValueError:
+                    note['admin_level'] = 'Admin level is not integer'
 
             # ----------------------------------------
             # Check the geocode
-            if not geo_code:
+            if is_h3:
+                h3_codes.append(geo_code)
+            elif not geo_code:
                 note['warning'] = 'Administrative code is empty'
             else:
                 data[code_type] = geo_code
@@ -210,6 +236,11 @@ class IndicatorValueLongFormat(AbstractImporterIndicatorValue, ABC):
             except ValueError:
                 pass
             if len(note_keys):
+                success = False
+
+        # Checking H3 codes
+        if is_h3:
+            if not self.check_h3_codes(h3_codes, clean_records, notes):
                 success = False
 
         # Checking missing geocode

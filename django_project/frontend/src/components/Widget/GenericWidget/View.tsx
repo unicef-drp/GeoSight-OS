@@ -14,9 +14,12 @@
  */
 
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
 
 // Widgets
 import SummaryWidget from "./ViewSummary";
+import H3SummaryWidget from "./H3Summary";
+import { isH3ReferenceLayer } from "../../../utils/referenceLayer";
 import {
   SeriesType,
   SeriesTypeNone,
@@ -36,6 +39,10 @@ export default function GenericWidgetView({ data }: Props) {
   const { type, config } = data;
   const { seriesType, sort } = config;
   const [indicatorData, setIndicatorData] = useState(null);
+  const referenceLayer = useSelector(
+    // @ts-ignore
+    (state) => state.dashboard.data?.referenceLayer,
+  );
 
   /** Render widget by type **/
   function renderWidgetByType() {
@@ -49,6 +56,9 @@ export default function GenericWidgetView({ data }: Props) {
     // render widget by the type
     switch (seriesType) {
       case SeriesTypeNone:
+        if (isH3ReferenceLayer(referenceLayer)) {
+          return <H3SummaryWidget widget={data} />;
+        }
         return <SummaryWidget widget={data} />;
       case SeriesType.INDICATORS: {
         const groupBy = "indicator_id";

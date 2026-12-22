@@ -27,7 +27,7 @@ import { axiosGet, headers } from "../../../../../utils/georepo";
 import { apiReceive } from "../../../../../store/reducers_api";
 import { DjangoRequests } from "../../../../../Requests";
 import { InternalReferenceDatasets } from "../../../../../utils/urls";
-import { RefererenceLayerUrls } from "../../../../../utils/referenceLayer";
+import { RefererenceLayerUrls, isH3ReferenceLayer } from "../../../../../utils/referenceLayer";
 import { ExecuteWebWorker } from "../../../../../utils/WebWorker";
 import worker from "./worker";
 
@@ -121,6 +121,11 @@ export default function DatasetGeometryData() {
           // ------------------------------------------
           // ----------- CENTROID DATA ----------------
           // ------------------------------------------
+          // H3 layers have no ReferenceDataset centroids; their hexagons come from /h3/values/.
+          if (isH3ReferenceLayer(referenceLayer)) {
+            dispatch(Actions.DatasetGeometries.replaceData(identifier, {}))
+            continue
+          }
           let url = `${preferences.georepo_api.api}/search/view/${identifier}/centroid/`
           if (datasets[i].is_local) {
             url = InternalReferenceDatasets.centroid(identifier)
