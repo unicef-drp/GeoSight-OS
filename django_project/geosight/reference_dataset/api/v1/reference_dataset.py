@@ -73,7 +73,11 @@ class ReferenceDatasetViewSet(BaseApiV1Resource):
         return query
 
     def get_permissions(self):
-        """Get the permissions based on the action."""
+        """Get the permissions based on the action.
+
+        :return: The permissions that the action needs.
+        :rtype: list
+        """
         if self.action in ['create', 'destroy']:
             permission_classes = [RoleCreatorAuthenticationPermission]
         elif self.action in ['update', 'partial_update']:
@@ -95,7 +99,17 @@ class ReferenceDatasetViewSet(BaseApiV1Resource):
         )
     )
     def list(self, request, *args, **kwargs):
-        """List of reference-dataset."""
+        """List of reference-dataset.
+
+        :param request: The HTTP request.
+        :type request: Request
+        :param *args: The positional arguments of the view.
+        :type *args: tuple
+        :param **kwargs: The keyword arguments of the view.
+        :type **kwargs: dict
+        :return: The reference datasets that the user can access.
+        :rtype: Response
+        """
         return super().list(request, *args, **kwargs)
 
     @swagger_auto_schema(
@@ -144,5 +158,13 @@ class ReferenceDatasetViewSet(BaseApiV1Resource):
         operation_description='Delete a reference dataset.'
     )
     def destroy(self, request, identifier=None):
-        """Destroy an object."""
+        """Destroy an object.
+
+        :param request: The HTTP request.
+        :type request: Request
+        :param identifier: Identifier of the reference dataset.
+        :type identifier: str
+        :return: An empty response.
+        :rtype: Response
+        """
         return super().destroy(request, id=identifier)

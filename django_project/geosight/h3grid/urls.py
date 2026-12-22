@@ -1,3 +1,4 @@
+"""URLs of the H3 grid APIs."""
 from django.conf.urls import url
 
 from geosight.h3grid.api import (

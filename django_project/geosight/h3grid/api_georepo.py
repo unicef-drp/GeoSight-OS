@@ -26,14 +26,26 @@ class CountryCodeNotFound(LookupError):
 
 
 def _normalized_name(value):
-    """Normalize a GeoRepo dataset name for matching."""
+    """Normalize a GeoRepo dataset name for matching.
+
+    :param value: The name.
+    :type value: str
+    :return: The lowercase letters and digits of the name.
+    :rtype: str
+    """
     return ''.join(
         character for character in value.lower() if character.isalnum()
     )
 
 
 def _dataset_rank(dataset):
-    """Return the preference rank for a supported global boundary dataset."""
+    """Return the preference rank for a supported global boundary dataset.
+
+    :param dataset: A dataset of the GeoRepo dataset list.
+    :type dataset: dict
+    :return: The rank, lowest preferred, or None if it is not supported.
+    :rtype: int or None
+    """
     name = _normalized_name(str(dataset.get('name') or ''))
     data_type = _normalized_name(str(dataset.get('type') or ''))
     exact_names = {
@@ -52,7 +64,16 @@ def _dataset_rank(dataset):
 
 
 def _latest_view_uuid(client, dataset_id):
-    """Find the latest-tagged view for the specified dataset."""
+    """Find the latest-tagged view for the specified dataset.
+
+    :param client: The GeoRepo client.
+    :type client: GeorepoRequest
+    :param dataset_id: The identifier of the dataset.
+    :type dataset_id: str
+    :return: The UUID of the view, or None if no view is tagged latest.
+    :rtype: str or None
+    :raises GeorepoRequestError: If GeoRepo does not return a view list.
+    """
     views = client.get_reference_layer_views(dataset_id)
     if not isinstance(views, list):
         raise GeorepoRequestError(
@@ -60,8 +81,8 @@ def _latest_view_uuid(client, dataset_id):
             'Global Admin Boundaries dataset.'
         )
     latest_views = [
-        view for view in views if isinstance(view, dict)
-        and 'latest' in _tags(view.get('tags'))
+        view for view in views if isinstance(view, dict) and
+        'latest' in _tags(view.get('tags'))
     ]
     latest_views.sort(
         key=lambda view: (
@@ -79,7 +100,15 @@ def _latest_view_uuid(client, dataset_id):
 
 
 def _with_query(url, **params):
-    """Return a URL with the given query parameters replaced or appended."""
+    """Return a URL with the given query parameters replaced or appended.
+
+    :param url: The URL.
+    :type url: str
+    :param **params: The query parameters; None removes a parameter.
+    :type **params: dict
+    :return: The URL with the new query.
+    :rtype: str
+    """
     parsed = urlsplit(url)
     query = dict(parse_qsl(parsed.query, keep_blank_values=True))
     for key, value in params.items():
@@ -94,7 +123,15 @@ def _with_query(url, **params):
 
 
 def _global_admin_dataset(client):
-    """Find the Global Admin Boundaries dataset in GeoRepo."""
+    """Find the Global Admin Boundaries dataset in GeoRepo.
+
+    :param client: The GeoRepo client.
+    :type client: GeorepoRequest
+    :return: The UUID of the latest view of the dataset.
+    :rtype: str
+    :raises GeorepoRequestError:
+        If the dataset or its latest view can not be found.
+    """
     datasets = client.get_reference_layer_list()
     if not isinstance(datasets, list):
         raise GeorepoRequestError(
@@ -123,14 +160,30 @@ def _global_admin_dataset(client):
 
 
 def _tags(value):
-    """Normalize GeoRepo view tags from list or string responses."""
+    """Normalize GeoRepo view tags from list or string responses.
+
+    :param value: The tags as GeoRepo returns them.
+    :type value: list or tuple or str or None
+    :return: The tags in lowercase.
+    :rtype: list
+    """
     if isinstance(value, (list, tuple)):
         return [str(tag).strip().lower() for tag in value]
     return str(value or '').replace(',', ' ').lower().split()
 
 
 def _country_entities(client, view_uuid):
-    """Return country metadata without their geometries."""
+    """Return country metadata without their geometries.
+
+    :param client: The GeoRepo client.
+    :type client: GeorepoRequest
+    :param view_uuid: The UUID of the Global Admin Boundaries view.
+    :type view_uuid: str
+    :return: The level 0 entities of the view.
+    :rtype: list
+    :raises GeorepoRequestError:
+        If the view has no country level or the list is not valid.
+    """
     detail = client.View.get_detail(view_uuid)
     if not isinstance(detail, dict):
         raise GeorepoRequestError(
@@ -168,7 +221,13 @@ def _country_entities(client, view_uuid):
 
 
 def _country_code(entity):
-    """Return the public country code exposed to the picker."""
+    """Return the public country code exposed to the picker.
+
+    :param entity: A country entity from GeoRepo.
+    :type entity: dict
+    :return: The code, or None if the entity has none.
+    :rtype: str or None
+    """
     external_codes = entity.get('ext_codes') or {}
     if not isinstance(external_codes, dict):
         external_codes = {}
@@ -181,7 +240,14 @@ def _country_code(entity):
 
 
 def list_countries():
-    """Return country names and country codes from the latest global view."""
+    """Return country names and country codes from the latest global view.
+
+    :return: A list of {name, code}, sorted by name.
+    :rtype: list
+    :raises GeorepoRequestError:
+        If GeoRepo can not be reached or returns an invalid list.
+    :raises GeorepoUrlDoesNotExist: If the GeoRepo URL is not set.
+    """
     try:
         client = GeorepoRequest()
         view_uuid = _global_admin_dataset(client)
@@ -212,7 +278,15 @@ def list_countries():
 
 
 def _geometry_from_response(response_data):
-    """Extract and validate polygon geometries from GeoRepo data."""
+    """Extract and validate polygon geometries from GeoRepo data.
+
+    :param response_data: The GeoRepo responses that hold the outlines.
+    :type response_data: list or dict
+    :return: The outlines combined into a GeoJSON MultiPolygon.
+    :rtype: dict
+    :raises GeorepoRequestError:
+        If there is no outline or the outlines can not be combined.
+    """
     geometries = []
 
     _collect_geometries(response_data, geometries)
@@ -242,7 +316,15 @@ def _geometry_from_response(response_data):
 
 
 def _collect_geometries(data, geometries):
-    """Recursively extract GeoJSON polygon geometries from API responses."""
+    """Recursively extract GeoJSON polygon geometries from API responses.
+
+    :param data: A GeoRepo response, or a part of one.
+    :type data: list or dict
+    :param geometries: The list that the found geometries are added to.
+    :type geometries: list
+    :return: Nothing; the geometries are added to the given list.
+    :rtype: None
+    """
     if isinstance(data, list):
         for item in data:
             _collect_geometries(item, geometries)
@@ -268,7 +350,19 @@ def _collect_geometries(data, geometries):
 
 
 def _fetch_country_outlines(client, view_uuid, codes):
-    """Fetch simplified outlines for already-validated country codes."""
+    """Fetch simplified outlines for already-validated country codes.
+
+    :param client: The GeoRepo client.
+    :type client: GeorepoRequest
+    :param view_uuid: The UUID of the Global Admin Boundaries view.
+    :type view_uuid: str
+    :param codes: The country codes.
+    :type codes: list
+    :return: The outlines combined into a GeoJSON MultiPolygon.
+    :rtype: dict
+    :raises CountryCodeNotFound: If a code is not in the view.
+    :raises GeorepoRequestError: If an outline can not be fetched.
+    """
     entities = _country_entities(client, view_uuid)
     entity_by_code = {
         _country_code(entity): entity
@@ -309,7 +403,18 @@ def _fetch_country_outlines(client, view_uuid, codes):
 
 
 def get_combined_country_outline(codes):
-    """Fetch selected outlines and return their combined MultiPolygon."""
+    """Fetch selected outlines and return their combined MultiPolygon.
+
+    :param codes: The country codes.
+    :type codes: list or tuple
+    :return: The outlines combined into a GeoJSON MultiPolygon.
+    :rtype: dict
+    :raises CountryCodeNotFound: If a code is not in GeoRepo.
+    :raises GeorepoRequestError:
+        If GeoRepo can not be reached or returns invalid outlines.
+    :raises GeorepoUrlDoesNotExist: If the GeoRepo URL is not set.
+    :raises ValueError: If the codes are not a list of non-empty strings.
+    """
     if not isinstance(codes, (list, tuple)) or not codes:
         raise ValueError('Choose at least one country.')
     if any(not isinstance(code, str) or not code.strip() for code in codes):
@@ -340,8 +445,15 @@ def get_combined_country_outline(codes):
         )
 
 
-def _error_response(error):
-    """Convert GeoRepo failures into clear HTTP errors for the picker."""
+def _error_response(error):  # noqa: DOC503
+    """Convert GeoRepo failures into clear HTTP errors for the picker.
+
+    :param error: The error of the GeoRepo call.
+    :type error: Exception
+    :return: A 404 for an unknown country code, a 502 for a failed call.
+    :rtype: Response
+    :raises Exception: The error itself, if it is not a GeoRepo failure.
+    """
     if isinstance(error, CountryCodeNotFound):
         return Response({'detail': str(error)}, status=404)
     if isinstance(error, (GeorepoRequestError, GeorepoUrlDoesNotExist)):
@@ -354,7 +466,14 @@ class H3CountryListAPI(APIView):
     """List countries from GeoRepo's latest Global Admin Boundaries view."""
 
     def get(self, request):
-        """Return ``[{name, code}, ...]`` for the reusable area picker."""
+        """Return ``[{name, code}, ...]`` for the reusable area picker.
+
+        :param request: The API request.
+        :type request: Request
+        :return: The countries, or an error if GeoRepo fails.
+        :rtype: Response
+        :raises PermissionDenied: If the user is not signed in.
+        """
         if not request.user.is_authenticated:
             raise PermissionDenied()
         try:
@@ -372,7 +491,14 @@ class H3CountryOutlineAPI(APIView):
     """Return a combined GeoJSON MultiPolygon for selected country codes."""
 
     def post(self, request):
-        """Fetch selected country outlines from GeoRepo."""
+        """Fetch selected country outlines from GeoRepo.
+
+        :param request: The API request, with the codes in its data.
+        :type request: Request
+        :return: The combined outline, or an error that says what failed.
+        :rtype: Response
+        :raises PermissionDenied: If the user is not signed in.
+        """
         if not request.user.is_authenticated:
             raise PermissionDenied()
         codes = request.data.get('codes') if isinstance(

@@ -34,7 +34,13 @@ class IndicatorValueLongFormat(AbstractImporterIndicatorValue, ABC):
 
     @staticmethod
     def attributes_definition(**kwargs) -> List[ImporterAttribute]:
-        """Return attributes of the importer."""
+        """Return attributes of the importer.
+
+        :param **kwargs: Passed on to the parent definition.
+        :type **kwargs: dict
+        :return: The attributes that the importer needs.
+        :rtype: List[ImporterAttribute]
+        """
         from geosight.importer.attribute import ImporterAttributeInputType
         return AbstractImporterIndicatorValue.attributes_definition(
             **kwargs) + [
@@ -64,7 +70,15 @@ class IndicatorValueLongFormat(AbstractImporterIndicatorValue, ABC):
         ]
 
     def get_indicator_from_data(self, data: dict, note: dict):
-        """Get indicator."""
+        """Get indicator.
+
+        :param data: The record.
+        :type data: dict
+        :param note: The notes of the record.
+        :type note: dict
+        :return: The indicator or None, the record and the notes.
+        :rtype: tuple
+        """
         indicator_data_type = self.get_attribute('indicator_data_type')
         if indicator_data_type == IndicatorDataType.BY_VALUE:
             indicator_data_value = self.get_attribute('indicator_data_value')
@@ -99,7 +113,11 @@ class IndicatorValueLongFormat(AbstractImporterIndicatorValue, ABC):
         return None, data, note
 
     def process_data_from_records(self):
-        """Run the import process."""
+        """Run the import process.
+
+        :return: The clean records, their notes, and whether all are valid.
+        :rtype: tuple
+        """
         self._update('Reading data')
 
         ref_layer_identifier = self.importer.reference_layer.identifier

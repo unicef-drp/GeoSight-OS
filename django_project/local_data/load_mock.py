@@ -1,4 +1,4 @@
-# to load Jan's mock Somalia H3 data into the local database
+"""Load Jan's mock Somalia H3 data into the local database."""
 import csv
 from datetime import date
 
@@ -7,7 +7,9 @@ from geosight.data.models.indicator import Indicator, IndicatorValue
 
 indicators = {
     i.shortcode: i
-    for i in Indicator.objects.filter(shortcode__in=["SCHOOL_COUNT", "STUDENT_COUNT"])
+    for i in Indicator.objects.filter(
+        shortcode__in=["SCHOOL_COUNT", "STUDENT_COUNT"]
+    )
 }
 print("Indicators found:", list(indicators.keys()))
 
@@ -22,7 +24,9 @@ for row in csv.DictReader(open(path, encoding="utf-8")):
         value=float(row["value"]),
         admin_level=h3.get_resolution(cell),
     ))
-print("Rows read:", len(rows)) # expect 17498
+print("Rows read:", len(rows))  # expect 17498
 
-IndicatorValue.objects.bulk_create(rows, batch_size=1000, ignore_conflicts=True)
+IndicatorValue.objects.bulk_create(
+    rows, batch_size=1000, ignore_conflicts=True
+)
 print("Done")

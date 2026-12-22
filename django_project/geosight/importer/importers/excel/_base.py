@@ -69,10 +69,14 @@ class BaseExcelFormatImporter(ABC):
             )
         ]
 
-    def file_content(self):
+    def file_content(self):  # noqa: DOC503
         """Return file content of excel.
 
         It can be from file or stream
+
+        :return: The uploaded file, at its start.
+        :rtype: File
+        :raises ImporterError: If no file is uploaded.
         """
         try:
             _file = self.attributes['file']

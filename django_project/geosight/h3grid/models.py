@@ -33,7 +33,11 @@ class H3ReferenceLayerManager(models.Manager):
     """Manager returning only H3 reference layers."""
 
     def get_queryset(self):
-        """Return queryset just for H3 reference layers."""
+        """Return queryset just for H3 reference layers.
+
+        :return: The reference layers that are H3 grids.
+        :rtype: QuerySet
+        """
         return super().get_queryset().filter(is_h3=True)
 
 
@@ -41,11 +45,23 @@ class H3ReferenceLayerPermissionManager(PermissionManager):
     """Permission Manager returning only H3 reference layers."""
 
     def get_queryset(self):
-        """Return queryset just for H3 reference layers."""
+        """Return queryset just for H3 reference layers.
+
+        :return: The reference layers that are H3 grids.
+        :rtype: QuerySet
+        """
         return super().get_queryset().filter(is_h3=True)
 
     def create(self, user: User, **kwargs):
-        """Create function with user."""
+        """Create function with user.
+
+        :param user: The user that creates the layer.
+        :type user: User
+        :param **kwargs: The fields of the layer.
+        :type **kwargs: dict
+        :return: The created H3 reference layer.
+        :rtype: H3ReferenceLayer
+        """
         kwargs.setdefault('identifier', H3ReferenceLayer.get_uuid())
         return super().create(user=user, **kwargs)
 
@@ -61,14 +77,24 @@ class H3ReferenceLayer(ReferenceLayerView):
         app_label = 'geosight_h3grid'
 
     def save(self, *args, **kwargs):
-        """Force H3 flags on save."""
+        """Force H3 flags on save.
+
+        :param *args: Passed on to the model's save.
+        :type *args: tuple
+        :param **kwargs: Passed on to the model's save.
+        :type **kwargs: dict
+        """
         self.is_h3 = True
         self.in_georepo = False
         super().save(*args, **kwargs)
 
     @staticmethod
     def get_uuid():
-        """Return a unique identifier for a new H3 layer."""
+        """Return a unique identifier for a new H3 layer.
+
+        :return: A UUID that no reference layer uses yet.
+        :rtype: str
+        """
         uuid = str(uuid4())
         while ReferenceLayerView.objects.filter(identifier=uuid).exists():
             uuid = str(uuid4())
@@ -110,15 +136,18 @@ class H3ReferenceLayerConfig(models.Model):
         app_label = 'geosight_h3grid'
 
     def clean(self):
-        """Ensure min resolution <= default <= max resolution."""
+        """Ensure min resolution <= default <= max resolution.
+
+        :raises ValidationError: If the resolutions are not in that order.
+        """
         super().clean()
         if not (
-            self.min_resolution
-            <= self.default_resolution
-            <= self.max_resolution
+                self.min_resolution <=
+                self.default_resolution <=
+                self.max_resolution
         ):
             raise ValidationError(
-            'Resolutions must satisfy min <= default <= max'
+                'Resolutions must satisfy min <= default <= max'
             )
 
 
@@ -147,7 +176,10 @@ class H3ProjectArea(models.Model):
         app_label = 'geosight_h3grid'
 
     def clean(self):
-        """Ensure the area is a readable Polygon/MultiPolygon."""
+        """Ensure the area is a readable Polygon/MultiPolygon.
+
+        :raises ValidationError: If the area can not be read.
+        """
         super().clean()
         if self.clip_geometry and self.clip_geometry.strip():
             try:

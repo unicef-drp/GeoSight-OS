@@ -36,7 +36,13 @@ class BaseSharepointFormatImporter(BaseExcelFormatImporter, ABC):
 
     @staticmethod
     def attributes_definition(**kwargs) -> List[ImporterAttribute]:
-        """Return attributes of the importer."""
+        """Return attributes of the importer.
+
+        :param **kwargs: Not used; kept to match the other importers.
+        :type **kwargs: dict
+        :return: The attributes that the importer needs.
+        :rtype: List[ImporterAttribute]
+        """
         from geosight.importer.attribute import ImporterAttributeInputType
         return [
             ImporterAttribute(
@@ -61,6 +67,12 @@ class BaseSharepointFormatImporter(BaseExcelFormatImporter, ABC):
         """Return file content of excel.
 
         It can be from file or stream
+
+        :return: The content of the file on SharePoint.
+        :rtype: io.BytesIO
+        :raises ImporterError:
+            If the SharePoint config does not exist or the file can not
+            be loaded.
         """
         sharepoint_config_id = self.attributes['sharepoint_config_id']
         sharepoint_relative_path = self.attributes['sharepoint_relative_path']

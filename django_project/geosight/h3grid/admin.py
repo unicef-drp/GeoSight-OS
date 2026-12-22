@@ -21,8 +21,11 @@ from geosight.h3grid.models import H3ReferenceLayer, H3ReferenceLayerConfig
 from geosight.h3grid.clipping import parse_aoi
 from geosight.h3grid.validation import H3Error
 
+
 class H3ReferenceLayerConfigForm(forms.ModelForm):
-    class Meta:
+    """Form of the H3 reference layer config, with a pasted clip area."""
+
+    class Meta:  # noqa: D106
         model = H3ReferenceLayerConfig
         fields = '__all__'
         widgets = {
@@ -39,7 +42,12 @@ class H3ReferenceLayerConfigForm(forms.ModelForm):
         }
 
     def clean_clip_geometry(self):
-        """Validate the pasted area; blank means no clip."""
+        """Validate the pasted area; blank means no clip.
+
+        :return: The pasted area, or None if it is blank.
+        :rtype: str or None
+        :raises forms.ValidationError: If the area can not be read.
+        """
         text = (self.cleaned_data.get('clip_geometry') or '').strip()
         if not text:
             return None
@@ -74,13 +82,33 @@ class H3ReferenceLayerAdmin(admin.ModelAdmin):
     readonly_fields = ('identifier',)
 
     def get_form(self, request, obj=None, **kwargs):
-        """Require a name so save() never falls back to GeoRepo."""
+        """Require a name so save() never falls back to GeoRepo.
+
+        :param request: The admin request.
+        :type request: HttpRequest
+        :param obj: The layer that is edited, None when adding one.
+        :type obj: H3ReferenceLayer
+        :param **kwargs: Passed on to the admin's get_form.
+        :type **kwargs: dict
+        :return: The form class with a required name.
+        :rtype: type
+        """
         form = super().get_form(request, obj, **kwargs)
         form.base_fields['name'].required = True
         return form
 
     def save_model(self, request, obj, form, change):
-        """Generate an identifier for new H3 layers."""
+        """Generate an identifier for new H3 layers.
+
+        :param request: The admin request.
+        :type request: HttpRequest
+        :param obj: The layer to save.
+        :type obj: H3ReferenceLayer
+        :param form: The submitted admin form.
+        :type form: ModelForm
+        :param change: True when an existing layer is edited.
+        :type change: bool
+        """
         if not obj.identifier:
             obj.identifier = H3ReferenceLayer.get_uuid()
         super().save_model(request, obj, form, change)

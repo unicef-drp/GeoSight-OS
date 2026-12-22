@@ -35,14 +35,28 @@ EQUAL_AREA_SRID = 6933
 
 
 def h3_values(indicator):
-    """Return the indicator values whose geom_id is an H3 cell"""
+    """Return the indicator values whose geom_id is an H3 cell.
+
+    :param indicator: The indicator of the values.
+    :type indicator: Indicator
+    :return: The values of the indicator that are on H3 cells.
+    :rtype: QuerySet
+    """
     return IndicatorValue.objects.filter(
         indicator=indicator, geom_id__regex=H3_CELL_REGEX
     )
 
 
 def estimate_area_cells(aoi, resolution):
-    """Return roughly how many cells of a resolution cover the area."""
+    """Return roughly how many cells of a resolution cover the area.
+
+    :param aoi: The area.
+    :type aoi: GEOSGeometry
+    :param resolution: The H3 resolution.
+    :type resolution: int
+    :return: The estimated number of cells.
+    :rtype: float
+    """
     area_km2 = aoi.transform(EQUAL_AREA_SRID, clone=True).area / 1e6
     return area_km2 / h3.average_hexagon_area(resolution, 'km^2')
 
@@ -50,6 +64,10 @@ def estimate_area_cells(aoi, resolution):
 def area_cells(aoi, resolution):
     """Return the cells whose center is inside the area.
 
+    :param aoi: The area.
+    :type aoi: GEOSGeometry
+    :param resolution: The H3 resolution.
+    :type resolution: int
     :return: Cell IDs, or None if there are more than H3_MAX_AREA_CELLS.
     :rtype: list or None
     """
@@ -65,7 +83,15 @@ def area_cells(aoi, resolution):
 
 
 def too_many_cells(aoi, resolution):
-    """Return a 400 saying the area is too big for the resolution."""
+    """Return a 400 saying the area is too big for the resolution.
+
+    :param aoi: The area.
+    :type aoi: GEOSGeometry
+    :param resolution: The H3 resolution.
+    :type resolution: int
+    :return: The response, with a coarser resolution to try.
+    :rtype: HttpResponseBadRequest
+    """
     coarser = resolution - 1
     while coarser > H3_MIN_RESOLUTION and (
             estimate_area_cells(aoi, coarser) > H3_MAX_AREA_CELLS
@@ -81,6 +107,10 @@ def too_many_cells(aoi, resolution):
 def parse_bbox(text):
     """Return ?bbox=west,south,east,north as a tuple of floats.
 
+    :param text: The value of the bbox parameter.
+    :type text: str
+    :return: West, south, east and north, in degrees.
+    :rtype: tuple
     :raises ValueError: If it isn't 4 numbers forming a lng/lat box.
     """
     try:
@@ -96,14 +126,30 @@ def parse_bbox(text):
 
 
 def in_bbox(cell, bbox):
-    """Return whether the cell's center is inside the box, edge included."""
+    """Return whether the cell's center is inside the box, edge included.
+
+    :param cell: The H3 cell id.
+    :type cell: str
+    :param bbox: West, south, east and north, in degrees.
+    :type bbox: tuple
+    :return: True if the center of the cell is inside the box.
+    :rtype: bool
+    """
     lat, lng = h3.cell_to_latlng(cell)
     west, south, east, north = bbox
     return west <= lng <= east and south <= lat <= north
 
 
 def clip_to_bbox(aoi, bbox):
-    """Return the part of the area inside the box, or None if nothing."""
+    """Return the part of the area inside the box, or None if nothing.
+
+    :param aoi: The area.
+    :type aoi: GEOSGeometry
+    :param bbox: West, south, east and north, in degrees.
+    :type bbox: tuple
+    :return: The polygons of the area that are inside the box.
+    :rtype: Polygon or MultiPolygon or None
+    """
     box = Polygon.from_bbox(bbox)
     box.srid = SRID
     part = aoi.intersection(box)
@@ -123,7 +169,15 @@ def clip_to_bbox(aoi, bbox):
 
 
 def with_empty_cells(values, cells):
-    """Add {geom_id, value: None} for the cells without a value."""
+    """Add {geom_id, value: None} for the cells without a value.
+
+    :param values: The values, each with a geom_id and a value.
+    :type values: list
+    :param cells: The H3 cell ids that should all be in the result.
+    :type cells: list
+    :return: The values, followed by the cells that had no value.
+    :rtype: list
+    """
     have_value = {v['geom_id'] for v in values}
     return values + [
         {'geom_id': cell, 'value': None}
@@ -132,10 +186,18 @@ def with_empty_cells(values, cells):
 
 
 class _H3IndicatorAPI(APIView):
-    """Base H3 indicator API"""
+    """Base H3 indicator API."""
 
     def get_project(self, request):
-        """Return the project of ?project=<id>, or None."""
+        """Return the project of ?project=<id>, or None.
+
+        :param request: The API request.
+        :type request: Request
+        :return: The project, or None if no project is given.
+        :rtype: Dashboard or None
+        :raises ParseError: If the project is not an integer id.
+        :raises PermissionDenied: If the user can not read the project.
+        """
         project_id = request.GET.get('project')
         if not project_id:
             return None
@@ -155,6 +217,12 @@ class _H3IndicatorAPI(APIView):
         The project's area (?project=<id>) comes first. Otherwise the
         clip of the layer (?reference_layer=<identifier>, or else the
         project's reference layer). None means no filtering.
+
+        :param request: The API request.
+        :type request: Request
+        :return: The area, or None if there is none.
+        :rtype: GEOSGeometry or None
+        :raises Http404: If the H3 reference layer does not exist.
         """
         project = self.get_project(request)
         area = getattr(project, 'h3_area', None) if project else None
@@ -179,6 +247,17 @@ class _H3IndicatorAPI(APIView):
         return parse_aoi(text)
 
     def get_indicator(self, request, pk):
+        """Return the indicator, if the user can read its data.
+
+        :param request: The API request.
+        :type request: Request
+        :param pk: The id of the indicator.
+        :type pk: int
+        :return: The indicator.
+        :rtype: Indicator
+        :raises PermissionDenied:
+            If the user can not read the data of the indicator.
+        """
         indicator = get_object_or_404(Indicator, pk=pk)
         readable = Indicator.permissions.read_data(request.user)
         if not readable.filter(pk=indicator.pk).exists():
@@ -189,9 +268,18 @@ class _H3IndicatorAPI(APIView):
 
 
 class H3IndicatorResolutionsAPI(_H3IndicatorAPI):
-    """Return H3 resolutions (admin levels) of an indicator sorted"""
+    """Return H3 resolutions (admin levels) of an indicator sorted."""
 
     def get(self, request, pk):
+        """Return the resolutions that have values inside the area.
+
+        :param request: The API request.
+        :type request: Request
+        :param pk: The id of the indicator.
+        :type pk: int
+        :return: The sorted resolutions.
+        :rtype: Response
+        """
         indicator = self.get_indicator(request, pk)
         aoi = self.get_aoi(request)
         values = h3_values(indicator)
@@ -215,6 +303,21 @@ class H3IndicatorValuesAPI(_H3IndicatorAPI):
     """Return H3 cell values for a resolution and optional as-of date."""
 
     def get(self, request, pk):
+        """Return the value of each cell at ?resolution=<int>.
+
+        ?date=YYYY-MM-DD gives the latest value of each cell up to that
+        date; without it the values of the latest date are returned.
+        ?bbox=west,south,east,north keeps only the cells in view and
+        ?include_empty=true adds the cells of the area without a value.
+
+        :param request: The API request.
+        :type request: Request
+        :param pk: The id of the indicator.
+        :type pk: int
+        :return: A list of {geom_id, value}, or a 400 that says which
+            parameter is wrong.
+        :rtype: Response or HttpResponseBadRequest
+        """
         indicator = self.get_indicator(request, pk)
         aoi = self.get_aoi(request)
         try:

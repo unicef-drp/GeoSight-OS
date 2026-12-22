@@ -543,6 +543,8 @@ class AbstractImporterIndicatorValue(BaseImporter, QueryDataImporter, ABC):
         :type success: bool
         :param note: Notes to show on the import log.
         :type note: str
+        :return: Nothing.
+        :rtype: None
         """
         if not self.is_h3:
             return super().after_import(success, note)

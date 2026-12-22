@@ -35,7 +35,15 @@ class H3LayerFormView(RoleLocalDatasetManagerRequiredMixin, AdminBaseView):
         )
 
     def get_context_data(self, **kwargs):
-        """Pass initial H3 values to the React form without a local dataset form."""
+        """Pass initial H3 values to the React form.
+
+        It does this without a local dataset form.
+
+        :param **kwargs: The keyword arguments of the view.
+        :type **kwargs: dict
+        :return: The context of the template.
+        :rtype: dict
+        """
         context = super().get_context_data(**kwargs)
         identifier = self.kwargs.get('identifier')
         initial = {}
