@@ -41,21 +41,37 @@ class ReferenceDatasetManager(models.Manager):
     """Reference layer view local manager."""
 
     def get_queryset(self):
-        """Return queryset just for non georepo."""
+        """Return queryset just for non georepo.
+
+        :return: The reference layers that are local and not H3 grids.
+        :rtype: QuerySet
+        """
         qs = ReferenceDatasetLocalQuerySet(self.model, using=self._db)
-        return qs.filter(in_georepo=False)
+        return qs.filter(in_georepo=False, is_h3=False)
 
 
 class ReferenceDatasetPermissionManager(PermissionManager):
     """Reference layer view local manager."""
 
     def get_queryset(self):
-        """Return queryset just for non georepo."""
+        """Return queryset just for non georepo.
+
+        :return: The reference layers that are local and not H3 grids.
+        :rtype: QuerySet
+        """
         qs = ReferenceDatasetLocalQuerySet(self.model, using=self._db)
-        return qs.filter(in_georepo=False)
+        return qs.filter(in_georepo=False, is_h3=False)
 
     def create(self, user: User, **kwargs):
-        """Create function with user."""
+        """Create function with user.
+
+        :param user: The user that creates the dataset.
+        :type user: User
+        :param **kwargs: The fields of the dataset.
+        :type **kwargs: dict
+        :return: The created reference dataset.
+        :rtype: ReferenceDataset
+        """
         try:
             kwargs['identifier']
         except KeyError:
@@ -74,7 +90,13 @@ class ReferenceDataset(ReferenceLayerView):
         app_label = 'geosight_reference_dataset'
 
     def able_to_edit(self, user):
-        """Able to edit."""
+        """Able to edit.
+
+        :param user: The user that wants to edit.
+        :type user: User
+        :raises ResourcePermissionDenied:
+            If the user is not the creator of the dataset.
+        """
         if not user.is_authenticated or user != self.creator:
             raise ResourcePermissionDenied
 
@@ -85,7 +107,11 @@ class ReferenceDataset(ReferenceLayerView):
 
     @staticmethod
     def get_uuid():
-        """Return uuid of view."""
+        """Return uuid of view.
+
+        :return: A UUID that no reference layer uses yet.
+        :rtype: str
+        """
         from uuid import uuid4
         uuid = str(uuid4())
         if ReferenceLayerView.objects.filter(identifier=uuid).exists():
@@ -111,18 +137,40 @@ class ReferenceDatasetLevel(models.Model):
         app_label = 'geosight_reference_dataset'
 
     def __str__(self):
-        """Return str."""
+        """Return str.
+
+        :return: The name and level.
+        :rtype: str
+        """
         return f'{self.name} ({self.level})'
 
 
 @receiver(post_save, sender=ReferenceDataset)
 def create_resource(sender, instance, created, **kwargs):
-    """When resource created."""
+    """When resource created.
+
+    :param sender: The model class that sent the signal.
+    :type sender: type
+    :param instance: The saved reference dataset.
+    :type instance: ReferenceDataset
+    :param created: True if the dataset is new.
+    :type created: bool
+    :param **kwargs: The other arguments of the signal.
+    :type **kwargs: dict
+    """
     if created:
         ReferenceLayerViewPermission.objects.create(obj=instance)
 
 
 @receiver(post_save, sender=ReferenceDataset)
 def save_resource(sender, instance, **kwargs):
-    """When resource saved."""
+    """When resource saved.
+
+    :param sender: The model class that sent the signal.
+    :type sender: type
+    :param instance: The saved reference dataset.
+    :type instance: ReferenceDataset
+    :param **kwargs: The other arguments of the signal.
+    :type **kwargs: dict
+    """
     instance.permission.save()
