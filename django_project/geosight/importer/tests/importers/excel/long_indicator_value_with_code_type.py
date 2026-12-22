@@ -14,9 +14,13 @@ __author__ = 'irwan@kartoza.com'
 __date__ = '13/06/2023'
 __copyright__ = ('Copyright 2023, Unicef')
 
+import csv
+import io
 import os
 
 from django.core.files import File
+from django.core.files.uploadedfile import SimpleUploadedFile
+from pyexcel_xlsx import get_data as xlsx_get
 
 from core.settings.utils import ABS_PATH
 from geosight.data.models.indicator import IndicatorValue
@@ -146,6 +150,31 @@ class ExcelLongFormatIndicatorValueTest(BaseIndicatorValueImporterTest):
                 'file': File(_file, name=os.path.basename(_file.name))
             }
             self.importer.save_attributes(attributes, files)
+
+        self.assertImporter(self.importer)
+
+    def test_run_csv(self):
+        """Test if a CSV file gives the same result as the excel file.
+
+        The CSV file has the rows of the excel file of test_run and
+        no sheet_name is given, because a CSV file has no sheets.
+        """
+        filepath = ABS_PATH(
+            'geosight', 'importer', 'tests', 'importers',
+            '_fixtures', 'excel_long_indicator_value.xlsx'
+        )
+        content = io.StringIO(newline='')
+        csv.writer(content).writerows(xlsx_get(filepath)['Sheet 1'])
+
+        attributes = {**self.attributes}
+        attributes.pop('sheet_name')
+        files = {
+            'file': SimpleUploadedFile(
+                'excel_long_indicator_value.csv',
+                content.getvalue().encode('utf-8')
+            )
+        }
+        self.importer.save_attributes(attributes, files)
 
         self.assertImporter(self.importer)
 

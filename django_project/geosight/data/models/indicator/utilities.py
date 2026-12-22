@@ -49,6 +49,22 @@ def metadata_indicator_by_view(
              - ``count``: Total number of matching indicator records.
     :rtype: dict[str, list[str] | int]
     """
+    if getattr(reference_layer, 'is_h3', False):
+        # H3 values have no country or entity: the cell ID is the geom_id.
+        # Only the dates are needed (time slider); the hexagons themselves
+        # are loaded by the H3 values API, so no paged data is announced.
+        dates = IndicatorValue.objects.filter(
+            indicator=indicator, geom_id__regex=r'^8[0-9a-f]{14}$'
+        ).values_list('date', flat=True).distinct()
+        return {
+            'dates': sorted(
+                datetime.combine(
+                    date, datetime.min.time(),
+                    tzinfo=pytz.timezone(settings.TIME_ZONE)
+                ).isoformat() for date in dates
+            ),
+            'count': 0
+        }
     if is_using_uuid:
         query = IndicatorValue.objects.filter(
             country_concept_uuid__in=reference_layer.countries.values_list(

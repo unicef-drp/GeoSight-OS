@@ -29,6 +29,11 @@ class BaseSharepointFormatImporter(BaseExcelFormatImporter, ABC):
     attributes = {}
     mapping = {}
 
+    # SharePoint files are read as Excel only. This is set here because
+    # the SharePoint long format also inherits from the Excel long format,
+    # which reads CSV.
+    supports_csv = False
+
     @staticmethod
     def attributes_definition(**kwargs) -> List[ImporterAttribute]:
         """Return attributes of the importer."""

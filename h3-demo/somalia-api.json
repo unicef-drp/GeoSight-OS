@@ -1,0 +1,5416 @@
+{
+"data": [
+{
+"H3ID": "857a1c73fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 122110,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c77fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 75793,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c63fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 31685,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d32ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 30164,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 28706,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c0ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 26711,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d857fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 23662,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a2b6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 23535,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d32bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 21917,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c3bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 21500,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d323fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 21349,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c9bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 20566,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ad26ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 18984,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e8bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 18640,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a2b67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 18227,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1977fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 18034,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a98c7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 17715,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc53fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 17418,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d237fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 16643,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1973fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 15257,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1ddbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 14766,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 13247,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af453fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 13028,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 12803,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d33bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 12802,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e23fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 12801,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af45bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 12200,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e33fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 12078,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d2affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 11433,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e13fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 11356,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d847fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 11188,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1963fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 10587,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9913fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 10053,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c9a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 9403,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8ec7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 9236,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c9b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 8680,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab73fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 8524,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d367fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 8194,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1dc3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 8137,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d327fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 7933,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af443fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 7789,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ad26bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 7711,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca8bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 7171,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d80bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 7063,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0b47fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 7011,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c98ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6889,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc5bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6820,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d843fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6686,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a998bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6631,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d81bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6472,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c987fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6374,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6349,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de5bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0b7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6086,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c47fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 6041,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d853fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 5733,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a98d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 5698,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab0bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 5345,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c6bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 5129,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c4ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 5009,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab47fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 4933,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a98cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 4831,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a981bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 4742,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a98c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 4175,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 4087,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d377fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3953,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3914,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d3dbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3674,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e37fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3673,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1dcbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3652,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3563,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa927fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3472,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3387,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a988bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3349,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e3bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3336,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d8cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3327,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a99c7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3323,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc43fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3311,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1eb7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3311,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a190ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3298,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9813fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3135,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ad263fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 3059,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca87fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2786,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d85bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2728,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8ed7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2651,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d233fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2566,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1967fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2566,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a190bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2518,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a998ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2492,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0b4ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2453,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d3cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2336,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e1bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2283,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d337fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2011,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af44bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 2000,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c917fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1986,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1888,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c9abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1886,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa92ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1642,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d333fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1552,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ad267fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1548,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d127fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1516,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0dd7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1508,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a193bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1446,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1947fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1434,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af697fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1428,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a2b6bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1352,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af457fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1323,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1317,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d803fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1298,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1245,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d873fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1174,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a192bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1167,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0dd3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1113,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc57fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1eabfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1095,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9917fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1021,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a197bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 982,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d93fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 960,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a98cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 845,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 838,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d227fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 835,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d373fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 825,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af4cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 818,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a932ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 797,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563943bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 789,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af4cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 778,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 776,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 776,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d363fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 773,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d87bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 757,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aad03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 740,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1dc7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 738,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e87fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 733,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab07fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 732,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c37fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 729,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9903fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 701,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d30ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 691,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a08a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 689,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d813fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 676,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d53fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 673,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a991bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 670,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0babfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 660,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8ec3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 656,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a7283fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 636,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cbc3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 634,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a56c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 627,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9ab7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 620,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa84bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 620,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a18cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 618,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 615,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0ab3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 611,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c9b7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 604,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639027fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 594,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856390abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 584,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a81cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 581,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a196ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 573,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563944bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 550,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aad53fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 545,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a17fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 540,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a081bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 530,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a81b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 530,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d077fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 529,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9e9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 523,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa9d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 522,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 520,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e97fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 514,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 512,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0bcbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 506,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae407fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 500,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af597fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 499,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de43fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 497,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 493,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae483fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 491,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d867fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 490,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db97fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 480,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dda7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 479,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca0bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 475,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c33fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 473,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9ed3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 473,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c9d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 471,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae437fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 470,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 469,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639483fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 467,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9b9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 467,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c913fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 459,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a82bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 459,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae003fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 455,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa33fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 450,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1db7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 448,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8d8bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 443,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dccffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 441,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d3affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 436,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af447fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 430,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a182bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 429,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae467fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 422,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a99c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 417,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639007fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 414,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a7687fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 410,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563935bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 409,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1b13fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 404,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae56bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 401,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d0d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 398,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc27fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 395,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1937fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 395,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639417fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 393,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552da07fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 392,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a2927fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 389,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 388,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856396b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 384,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a744bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 384,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9987fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 381,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563901bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 380,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a70dbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 380,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9d97fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 377,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a806bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 373,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a19dbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 370,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a192ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 369,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9aaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 366,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa967fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 362,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af42bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 362,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a838bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 360,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa91bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 360,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cbaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 359,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a989bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 358,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856393dbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 356,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dac7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 355,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d143fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 354,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d153fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 353,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a98affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 352,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dacbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 349,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c17fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 349,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a99d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 347,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca13fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 346,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a72c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 343,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9e1bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 343,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639587fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 341,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1dd7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 336,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e77fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 334,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af683fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 334,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639217fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 332,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8dcbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 330,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9177fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 328,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0b83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 324,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9847fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 323,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0857fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 321,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca37fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 320,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c8a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 319,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a85abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 319,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae4b7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 319,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 317,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d073fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 316,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1a0ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 315,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae6abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 313,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af44ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 313,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c817fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 312,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa88ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 311,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cbc7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 309,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae6bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 309,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cacffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 308,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0b43fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 307,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9373fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 307,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9893fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 305,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab27fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 305,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e47fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 303,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ad243fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 303,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0823fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 302,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af547fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 302,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 300,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a19cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 300,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 300,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a37fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 299,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa89bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 298,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cb37fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 297,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d53fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 297,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ddd3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 296,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaaa7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 295,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856396d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 294,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0853fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 294,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a99bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 294,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a188bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 291,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d80ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 290,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639633fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 290,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b327fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 290,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a196bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 290,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af497fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 289,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aac27fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 288,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1877fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 287,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9e77fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 287,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856386d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 286,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e27fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 285,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af487fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 285,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c98bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 284,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d297fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 282,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1893fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 282,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9983fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 282,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa8b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 282,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1883fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 281,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 281,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab1bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 278,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca27fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 277,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca63fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 275,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1ab3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 275,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1eaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 275,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 274,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639603fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 273,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856390affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 271,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9b53fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 270,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae097fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 270,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1daffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 269,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1ea7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 269,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a729bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 269,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dba7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 268,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639267fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 268,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856394b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 268,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1b1bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 268,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dad3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 266,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 266,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af5a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 265,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1823fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 264,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a5647fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 264,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a987bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 264,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c37fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 264,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9e0ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 264,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa9d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 264,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae2cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 264,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cbcffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 263,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a090ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 263,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0ddbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 263,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db5bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 260,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0db3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 260,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d77fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 259,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae0affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 258,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a09c7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 255,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af6c7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 254,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae47bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 252,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1a8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 251,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 251,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a084bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 250,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1a73fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 250,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8ed3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 250,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1a6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 249,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae05bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 249,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8c1bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 248,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8eaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 246,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa97fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 246,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae5c7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 246,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563960ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 244,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563964ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 243,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa977fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 243,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d167fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 242,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639533fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 242,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1a6bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 242,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9aa3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 242,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa37fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 242,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1b57fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 241,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa13fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 239,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae577fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 239,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af5cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 239,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563921bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 237,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9927fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 236,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c13fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 235,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0813fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 234,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d1bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 234,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9aabfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 234,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1ba7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 233,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8373fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 233,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a986bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 233,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a994ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 233,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a767bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 232,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae563fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 232,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af473fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 232,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a988ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 231,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae4b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 231,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dec7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 230,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d96ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 228,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b333fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 227,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8007fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 227,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa823fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 227,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8a4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 226,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8edbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 226,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639487fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 224,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639697fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 224,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9dd3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 224,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552da0bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 223,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856392abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 222,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d43fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 221,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ce6bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 220,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1857fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 220,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaba3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 220,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dd8bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 219,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa99bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 219,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cb93fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 218,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639343fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 218,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d4ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 218,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9a97fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 218,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cacbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 217,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856390a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 217,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaab7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 217,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aabc3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 217,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aae4ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 217,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a095bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 216,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a76abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 216,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0917fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 215,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa93bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 215,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aac23fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 215,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639097fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 214,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8353fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 214,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639593fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 213,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af5c7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 213,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 212,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a727bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 212,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e17fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 212,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af4a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 212,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9ca7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 211,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aae2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 211,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b30ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 209,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae64ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 209,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0893fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 208,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a81d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 208,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 208,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae6d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 208,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8c7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 207,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0923fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 206,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a728ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 206,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af49bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 206,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dd0bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 205,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b353fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 205,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1aabfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 205,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aadb7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 205,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc17fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 203,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d3c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 202,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d903fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 201,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a19b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 201,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8307fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 201,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 201,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a1bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 199,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9167fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 199,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dd27fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 198,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639613fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 198,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a097bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 198,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a910ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 198,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9b73fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 198,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 196,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a836bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 196,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8c67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 196,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae0c7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 196,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ddb7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 194,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1dbbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 193,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae013fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 193,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1b4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 192,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae503fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 192,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae593fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 192,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaacffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 191,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0bdbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 190,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a720bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 190,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c847fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 189,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc33fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 189,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a09abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 189,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9cbbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 188,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae487fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 188,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d14ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 187,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 187,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e63fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 187,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 186,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9127fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 186,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dd53fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 185,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0bc7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 185,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8ddbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 185,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a5613fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 184,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aac2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 184,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d817fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 183,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae54ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 183,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae643fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 183,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0b57fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 182,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1933fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 182,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a826bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 181,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552deb3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 180,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa827fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 180,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa943fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 180,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dcabfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 179,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639497fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 179,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a561bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 179,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9e8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 179,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c9d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 178,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d2abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 178,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9d8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 178,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a7203fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 177,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a72c7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 177,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a996bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 177,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9edbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 176,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d93bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 175,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8a67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 175,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af6cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 175,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856395a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 174,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae493fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 174,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b387fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 173,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8367fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 173,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8c03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 173,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaba7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 173,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae447fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 173,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 172,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 172,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aad2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 172,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563939bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 171,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a08cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 171,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e0bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 171,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8383fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 171,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e33fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 171,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8ea3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 171,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af6b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 171,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d9dbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 170,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a916bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 170,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aac67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 170,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae4a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 170,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dda3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 169,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856394c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 169,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 168,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ce67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 168,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9e67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 168,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa883fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 168,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d9affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 167,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 167,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9993fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 167,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa82bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 167,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d2a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 166,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0ad3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 166,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a191bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 166,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e53fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 166,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8153fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 166,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa57fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 166,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d14bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 165,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a5bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 165,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0e03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 165,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9a57fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 165,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af507fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 165,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b347fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 164,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0bcffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 164,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cb2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 162,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1903fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 162,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af643fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 162,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e73fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 161,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c947fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 160,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9173fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 160,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a917bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 160,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaea7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 160,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8eb3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 159,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aabcffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 159,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856392cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 158,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a198ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 158,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a745bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 158,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9d5bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 158,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b337fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 157,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aad6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 157,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b267fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 156,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a181bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 156,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a764bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 156,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a80b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 156,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563927bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 155,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a5657fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 155,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a98bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 155,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d0c7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 154,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d2b7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 154,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a835bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 154,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae4bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 154,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af5dbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 154,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aacaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 153,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae59bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 153,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d34ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 151,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 151,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aadaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 151,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d997fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 150,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a7613fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 150,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a992bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 150,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d86bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 149,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1baffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 149,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d47fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 149,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9e13fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 149,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9e3bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 149,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9ec3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 148,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaad3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 148,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552da33fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 147,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ddd7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 147,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae5c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 147,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 146,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856393b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 146,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a19cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 146,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 146,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a7633fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 146,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 146,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aae0bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 146,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856395cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 145,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de13fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 144,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a5697fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 144,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563904ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 143,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563907bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 143,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 143,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aae77fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 143,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af5a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 143,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a813bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 142,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9973fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 142,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af693fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 142,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d943fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 141,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc7bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 141,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d6bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 141,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a560bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 141,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8cc3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 141,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae403fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 141,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c84bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 140,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0e33fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 140,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c23fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 140,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e17fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 140,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca57fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 139,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1b8bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 139,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9963fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 139,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d99bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 138,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639477fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 138,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0daffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 138,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1c27fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 138,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa5bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 138,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af437fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 138,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0ac3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 137,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8c6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 137,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9337fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 137,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa937fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 137,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae507fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 137,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8073fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 136,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8273fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 136,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8a5bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 136,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9bc7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 136,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaac3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 136,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab57fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 136,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa8affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 135,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae41bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 135,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af6dbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 135,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab97fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 134,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ad253fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 134,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a912bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 133,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9a6bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 133,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aab13fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 133,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d63fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 132,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1927fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 132,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a814bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 132,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a82abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 132,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa913fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 132,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d3a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 131,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de33fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 131,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9a27fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 131,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8227fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 130,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9ac3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 130,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dc3bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 129,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563926bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 129,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d947fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 128,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a850ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 128,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8c2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 128,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9883fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 128,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8397fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 127,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae4c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 127,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af653fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 127,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dabbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 126,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a089bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 126,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a7677fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 126,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a832bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 126,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9eaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 126,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa87fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 126,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db77fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 125,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a132ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 125,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae2d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 125,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0927fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 124,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0c3bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 124,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a852bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 124,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8a43fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 124,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563909bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 123,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0843fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 123,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a092ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 123,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a6bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 123,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a769bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 123,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8ca3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 123,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9d83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 123,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9ebbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 123,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dd4ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 122,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae5cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 122,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9b4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 121,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a985bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 120,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae033fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 120,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af47bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 120,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 119,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9863fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 119,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa953fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 119,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0973fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 118,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d06ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 117,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 117,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1b0ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 117,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8a2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 117,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d36ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 116,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1b83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 116,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 115,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a76c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 115,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae08bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 115,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d6a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 114,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 114,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563946ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 114,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856394a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 114,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1a0bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 114,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae583fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 114,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552da83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 113,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 113,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a99b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 113,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9e4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 113,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563914bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 112,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a47fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 112,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9ea7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 112,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856393c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 111,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db93fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 110,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae057fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 110,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c9affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 109,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a187bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 109,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaa6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 109,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639667fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 108,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a99abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 108,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c33fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 108,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aabc7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 108,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d383fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 107,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db17fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 107,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639623fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 107,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a5673fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 107,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8267fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 107,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9943fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 107,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c94ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 106,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a839bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 106,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563957bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 105,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1a8bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 105,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c07fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 105,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af417fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 104,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552caaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 103,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b34ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 103,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9b8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 103,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a5693fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 102,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9867fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 102,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ad2cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 102,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae0a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 102,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639203fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 101,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a63fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 101,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af5b7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 101,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d093fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856392bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1aaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1bbbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9bb7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c47fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 100,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d47fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 99,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639407fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 98,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a81bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 98,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c93fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 98,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a91b7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 97,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aabb3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 97,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c863fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 96,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639693fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 96,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0827fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 96,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 96,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8c77fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 96,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aaad7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 96,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af40ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 96,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d16bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 95,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563938ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 95,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a7247fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 95,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9b87fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 95,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aadbbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 95,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d913fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 94,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa8cffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 94,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856392d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 93,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856396bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 93,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8c83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 93,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8c9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 93,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa8b7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 93,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae48bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 93,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae5a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 93,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae5b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 93,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a09d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 92,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae0cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 92,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1997fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 91,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9d1bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 91,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0da7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 90,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a19bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 90,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9d9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 90,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aad0ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 90,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af557fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 90,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639473fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 89,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 89,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1bd7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 89,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8a77fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 89,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9837fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 89,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae0c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 89,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a728bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 88,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a93a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 88,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae463fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 88,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af493fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 88,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d00bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 87,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639207fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 87,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8123fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 87,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a85affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 87,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aac6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 87,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639423fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 85,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639443fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 85,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a3bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 85,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a76a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 85,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9b17fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 85,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dab7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 84,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d313fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 83,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a83c3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 83,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ce2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 81,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa8d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 81,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d12bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 80,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552de23fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 80,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c53fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 80,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c9a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 79,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d91bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 79,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552da17fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 79,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a93b7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 79,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a76affffffff",
+"indicator": "STUDENT_COUNT",
+"value": 78,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a83a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 78,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a83cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 78,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552db4ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 77,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563920bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 76,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 76,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9c4bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 76,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aad07fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 76,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b38ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 75,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d23fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 75,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a818ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 75,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8a73fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 75,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a97fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 74,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0eaffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 74,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1d67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 74,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9d2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 74,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0b8bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 73,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563922bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 72,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b343fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 72,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a56cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 72,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d8a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 71,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d9b7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 71,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1913fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 71,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639253fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 70,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1a37fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 70,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9a9bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 70,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa923fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 70,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552c93bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 69,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d3bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 69,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b37bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 69,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a2b27fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 69,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0e77fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 68,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856390d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 67,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8563b3a3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 67,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0b37fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 66,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1a1bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 66,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9937fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 66,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aadc7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 66,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae6a7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 66,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d8abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 65,
+"date": "2025-01-01"
+},
+{
+"H3ID": "856395d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 64,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae60bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 64,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d3d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 63,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d3d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 62,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1e8ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 62,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cab3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 60,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552cb67fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 60,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a09d3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 60,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857ae29bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 59,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d2b3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 58,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1aa7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 58,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85639567fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 57,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9317fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 57,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9a93fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 57,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a834bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 56,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aa82ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 56,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d923fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 55,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1bc3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 55,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0e2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 54,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d823fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 52,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dab3fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 52,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9d2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 51,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0e6ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 49,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a726bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 49,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0d2ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 47,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a8e3bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 47,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a76d7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 46,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857af4bbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 46,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ce2bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 42,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a80abfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 42,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aae73fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 42,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9a03fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 41,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857aad83fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 39,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552d023fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 38,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552dad7fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 38,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a09cbfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 36,
+"date": "2025-01-01"
+},
+{
+"H3ID": "8552ca97fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 34,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a1907fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 31,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a9967fffffff",
+"indicator": "STUDENT_COUNT",
+"value": 31,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a0a4ffffffff",
+"indicator": "STUDENT_COUNT",
+"value": 28,
+"date": "2025-01-01"
+},
+{
+"H3ID": "857a096bfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 27,
+"date": "2025-01-01"
+},
+{
+"H3ID": "85zzzzzzfffffff",
+"indicator": "STUDENT_COUNT",
+"value": 1,
+"date": "2025-01-01"
+}
+]
+}

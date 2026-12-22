@@ -19,7 +19,9 @@ import React, {
   useEffect,
   useImperativeHandle
 } from 'react';
-import ExcelInput from "../../../../Components/Input/ExcelInput";
+import ExcelInput, {
+  isCsvFile
+} from "../../../../Components/Input/ExcelInput";
 import { updateDataWithSetState } from "../../utils";
 
 /**
@@ -32,18 +34,23 @@ import { updateDataWithSetState } from "../../utils";
  * @param {Function} setReady Set is ready.
  * @param {Array} attributes Data attributes.
  * @param {Function} setAttributes Set data attribute.
+ * @param {boolean} allowCsv Also accept a .csv file.
  */
 export const BaseExcelForm = forwardRef(
   ({
-     data, setData, files, setFiles, attributes, setAttributes
+     data, setData, files, setFiles, attributes, setAttributes,
+     allowCsv = false
    }, ref
   ) => {
     // Ready check
     useImperativeHandle(ref, () => ({
       isReady(data) {
+        // An Excel file is ready when its sheet is selected. A CSV file
+        // has no sheets, so it is ready when its columns have been read.
+        const isCsv = allowCsv && isCsvFile(files.file)
         return !!(
           ![null, undefined].includes(data.row_number_for_header) &&
-          data.sheet_name && files.file
+          (isCsv ? attributes?.length : data.sheet_name) && files.file
         )
       }
     }));
@@ -89,6 +96,7 @@ export const BaseExcelForm = forwardRef(
           files['file'] = file
           setFiles({ ...files })
         }}
+        allowCsv={allowCsv}
       />
     </Fragment>
   }

@@ -6,6 +6,7 @@ from geosight.h3grid.api import (
 from geosight.h3grid.api_layers import H3LayerListAPI, H3LayerDetailAPI
 from geosight.h3grid.api_georepo import (
     H3CountryListAPI, H3CountryOutlineAPI
+)
 from geosight.h3grid.api_project_area import (
     H3LayerAreaAPI, H3ProjectAreaAPI
 )
