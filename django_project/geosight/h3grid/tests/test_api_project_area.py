@@ -42,6 +42,8 @@ class H3ProjectAreaApiTest(APITestCase):
 
     def setUp(self):
         """Create an H3 layer with an area, two projects and users."""
+        # Requests must go to the test tenant when tenants are enabled
+        self.client = self.test_client()
         self.admin = create_user(ROLES.SUPER_ADMIN.name)
         # Not admins: one can edit the project, one can only view it
         self.editor = create_user(ROLES.CREATOR.name)

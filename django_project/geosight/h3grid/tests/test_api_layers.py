@@ -23,6 +23,8 @@ class H3LayerApiTest(APITestCase):
 
     def setUp(self):
         """Set up users, URLs, and a valid payload."""
+        # Requests must go to the test tenant when tenants are enabled
+        self.client = self.test_client()
         self.admin = create_user(ROLES.SUPER_ADMIN.name)
         self.viewer = create_user(ROLES.VIEWER.name)
         self.url = reverse('h3-layer-list')
