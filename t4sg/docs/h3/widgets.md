@@ -71,5 +71,3 @@ appropriately and label it clearly.
 From the frontend directory, run `node --test tests/h3-summary.test.cjs`.
 The API regression is
 `python manage.py test geosight.h3grid.tests.test_areas.H3AreaApiTest.test_widget_values_follow_resolution_date_and_project_area --keepdb`.
-It uses synthetic values to cover two resolutions, as-of dates and a changed
-project clip; it does not prove Jan's reference totals.
