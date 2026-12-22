@@ -22,6 +22,7 @@ import $ from "jquery";
 import maplibregl from "maplibre-gl";
 import Chart from "chart.js/auto";
 import { popupTemplate } from "../../utils/Popup";
+import { escapeHtml } from "../../../../../utils/main";
 
 export const createChartState = () => ({ charts: {}, markers: [], chartLastConfig: [] });
 
@@ -124,14 +125,19 @@ export const renderChart = (
             markerProperties.data.map((data) => {
               cleanProperties[data.name] = `
               <div class="PopupMultiDataTable">
-                <div class="PopupMultiDataTableGraph" style="background-color: ${data.color}; width: ${(data.value / maxValue) * 100}%"></div>
-                <div class="PopupMultiDataTableValue">${data.value}</div>
+                <div class="PopupMultiDataTableGraph" style="background-color: ${escapeHtml(data.color)}; width: ${escapeHtml((data.value / maxValue) * 100)}%"></div>
+                <div class="PopupMultiDataTableValue">${escapeHtml(data.value)}</div>
               </div>`;
             });
             const name = markerProperties["name"];
-            cleanProperties["code"] = markerProperties["code"];
-            cleanProperties["label"] = markerProperties["label"];
-            cleanProperties["type"] = markerProperties["type"];
+            // The popup template renders values as HTML: escape the text.
+            ["code", "label", "type"].forEach((key) => {
+              const value = markerProperties[key];
+              cleanProperties[key] =
+                value === null || value === undefined
+                  ? value
+                  : escapeHtml(value);
+            });
             return popupTemplate(null, cleanProperties, {
               name: name,
               color: "#eee",

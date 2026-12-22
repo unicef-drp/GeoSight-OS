@@ -352,7 +352,12 @@ export default function IndicatorDataDownloader() {
           );
       }
       // --------------------------------
-      const response = await new Indicator(indicator).valueLatest(params);
+      const response = await new Indicator(indicator).valueLatest(
+        params,
+        null,
+        undefined,
+        isUsingConceptUUID,
+      );
       response.map((row) => {
         row.indicator = indicator;
         output.push(row);

@@ -48,9 +48,7 @@ import ReferenceLayers, {
 import H3IndicatorLayer, {
   type H3ReferenceLayer,
 } from "./Layers/H3IndicatorLayer";
-import ReferenceLayerCentroid from "./ReferenceLayerCentroid";
 import { MapSwitcher } from "./MapSwitcher";
-import SearchGeometryInputController from "../Toolbars/SearchGeometryInput/Controller";
 
 maplibregl.addProtocol("cog", cogProtocol);
 

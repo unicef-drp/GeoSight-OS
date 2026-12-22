@@ -24,7 +24,7 @@ import React from "react";
 import { DateTimeConfig } from "../../../types/Widget";
 import { TimeType } from "../Definition";
 import { SelectWithList } from "../../Input/SelectWithList";
-import { INTERVALS } from "../../../utils/Dates";
+import { INTERVALS, toLocalDateTimeString } from "../../../utils/Dates";
 import { RemoveIcon } from "../../Icons";
 
 export interface Props {
@@ -32,6 +32,8 @@ export interface Props {
   setDateTimeType: (dateTimeType: string) => void;
   dateTimeConfig: DateTimeConfig;
   setDateTimeConfig: (dateTimeConfig: DateTimeConfig) => void;
+  /** Show the interval (daily, monthly, yearly); the chart widget has its own period. */
+  showInterval?: boolean;
 }
 
 export function DateTimeConfigForm({
@@ -39,6 +41,7 @@ export function DateTimeConfigForm({
   dateTimeConfig,
   setDateTimeType,
   setDateTimeConfig,
+  showInterval = true,
 }: Props) {
   // @ts-ignore
   const { default_time_mode } = useSelector((state) => state.dashboard.data);
@@ -70,23 +73,26 @@ export function DateTimeConfigForm({
       {dateTimeType === TimeType.PREDEFINED ? (
         <div className="MuiForm-SubGroup">
           <div className="CustomDateFilterValues BasicFormSection">
-            <SelectWithList
-              list={[INTERVALS.DAILY, INTERVALS.MONTHLY, INTERVALS.YEARLY]}
-              menuPlacement={"top"}
-              required={true}
-              value={dateTimeConfig.interval}
-              onChange={(evt: any) => {
-                setDateTimeConfig({
-                  ...dateTimeConfig,
-                  interval: evt.value,
-                });
-              }}
-              isDisabled={use_only_last_known_value}
-            />
+            {showInterval && (
+              <SelectWithList
+                list={[INTERVALS.DAILY, INTERVALS.MONTHLY, INTERVALS.YEARLY]}
+                menuPlacement={"top"}
+                required={true}
+                value={dateTimeConfig.interval}
+                onChange={(evt: any) => {
+                  setDateTimeConfig({
+                    ...dateTimeConfig,
+                    interval: evt.value,
+                  });
+                }}
+                isDisabled={use_only_last_known_value}
+              />
+            )}
             <div className="Separator">FROM</div>
             <DatePicker
               /* @ts-ignore */
               showTimeSelect
+              popperProps={{ strategy: "fixed" }}
               dateFormat="dd-MM-yyyy hh:mm:ss"
               selected={
                 dateTimeConfig.minDateFilter
@@ -101,7 +107,7 @@ export function DateTimeConfigForm({
               onChange={(date: any) => {
                 setDateTimeConfig({
                   ...dateTimeConfig,
-                  minDateFilter: new Date(date).toISOString(),
+                  minDateFilter: toLocalDateTimeString(new Date(date)),
                 });
               }}
               disabled={use_only_last_known_value}
@@ -113,6 +119,7 @@ export function DateTimeConfigForm({
               <DatePicker
                 /* @ts-ignore */
                 showTimeSelect
+                popperProps={{ strategy: "fixed" }}
                 dateFormat="dd-MM-yyyy hh:mm:ss"
                 selected={
                   dateTimeConfig.maxDateFilter
@@ -123,7 +130,7 @@ export function DateTimeConfigForm({
                 onChange={(date: any) => {
                   let newDate = null;
                   if (date) {
-                    newDate = new Date(date).toISOString();
+                    newDate = toLocalDateTimeString(new Date(date));
                   }
                   setDateTimeConfig({
                     ...dateTimeConfig,

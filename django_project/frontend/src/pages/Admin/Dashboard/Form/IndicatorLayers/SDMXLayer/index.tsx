@@ -18,6 +18,7 @@ import React, {
   Fragment,
   useEffect,
   useImperativeHandle,
+  useRef,
   useState,
 } from "react";
 import { FormControl } from "@mui/material";
@@ -66,6 +67,36 @@ const LayerMetadata = "Layer Metadata";
 const SDMXConfig = "SDMX Config";
 const FilterDimensions = "Filter Dimensions";
 const DataConfig = "Data Config";
+
+// Data Config fields are set by this form, not by SDMXForm.
+const COLUMN_FIELDS = ["geomCodeField", "valueField", "dateTimeField"];
+const OTHER_FIELDS = ["aggregationType", "dateTimeFormat"];
+
+/**
+ * Merge the config reported by SDMXForm with the Data Config fields of the
+ * current config. SDMXForm keeps its own copy of the config, which does not
+ * have these fields, so replacing the config would wipe them.
+ * A column field is kept only while the data still has that column.
+ */
+const mergeSDMXConfig = (
+  currentConfig: Record<string, any> | undefined,
+  newConfig: Record<string, any>,
+): Record<string, any> => {
+  const merged = { ...newConfig };
+  if (!currentConfig) return merged;
+  const attributeKeys: string[] = newConfig?.attributeKeys || [];
+  COLUMN_FIELDS.forEach((key) => {
+    const value = currentConfig[key];
+    if (value && (!attributeKeys.length || attributeKeys.includes(value))) {
+      merged[key] = value;
+    }
+  });
+  OTHER_FIELDS.forEach((key) => {
+    if (currentConfig[key]) merged[key] = currentConfig[key];
+  });
+  return merged;
+};
+
 /**
  * SDMXLayer Config
  */
@@ -97,6 +128,7 @@ const SDMXLayerConfig = forwardRef<SDMXLayerConfigRef, SDMXLayerConfigProps>(
     const [data, setData] = useState<IndicatorLayer>(defaultData);
     const [open, setOpen] = useState<boolean>(false);
     const [sdmxTab, setSdmxTab] = useState<string>("Layer Metadata");
+    const detectedDateTimeFormat = useRef<string | null>(null);
 
     useImperativeHandle(ref, () => ({
       open: () => setOpen(true),
@@ -113,6 +145,7 @@ const SDMXLayerConfig = forwardRef<SDMXLayerConfigRef, SDMXLayerConfigProps>(
 
     // Open data selection when the props true
     useEffect(() => {
+      detectedDateTimeFormat.current = null;
       if (!indicatorLayer) {
         setData(defaultData);
       } else {
@@ -167,10 +200,17 @@ const SDMXLayerConfig = forwardRef<SDMXLayerConfigRef, SDMXLayerConfigProps>(
             if (/^\d{4}$/.test(val)) return "%Y";
             return null;
           };
+          // Only force change when the detected format changes
           const newValue = detectFormat(String(value));
-          if (newValue && newValue !== data.config.dateTimeFormat) {
-            data.config.dateTimeFormat = newValue;
-            updated = true;
+          if (newValue && newValue !== detectedDateTimeFormat.current) {
+            if (
+              detectedDateTimeFormat.current !== null ||
+              !data.config.dateTimeFormat
+            ) {
+              data.config.dateTimeFormat = newValue;
+              updated = true;
+            }
+            detectedDateTimeFormat.current = newValue;
           }
         }
         if (!data?.config?.aggregationType) {
@@ -304,7 +344,10 @@ const SDMXLayerConfig = forwardRef<SDMXLayerConfigRef, SDMXLayerConfigProps>(
                             <SDMXForm
                               initialData={data.config}
                               dataChanged={(config) => {
-                                data.config = config;
+                                data.config = mergeSDMXConfig(
+                                  data.config,
+                                  config,
+                                );
                                 updateData();
                               }}
                             />

@@ -42,6 +42,8 @@ export function renderTemplateContent(template, context, title, defaultTemplateI
   return nunjucksContent(template, context, defaultTemplateInput);
 }
 
+// Values are rendered as HTML (`| safe`) so callers can pass links or charts.
+// Callers must escape any data they put into the context (see escapeHtml).
 export const defaultTemplate = `
     {% if title %}
       <div class="header" style="background: {{ title.color }}"><b>{{ title.name }}</b></div>
