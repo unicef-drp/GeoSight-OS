@@ -42,7 +42,7 @@ jobs:
       - name: Run flake8 on changed/untracked Python files
         run: |
           files=$(
-            { git diff --name-only origin/main...HEAD;
+            { git diff --name-only --diff-filter=d origin/main...HEAD;
               git ls-files --others --exclude-standard;
             } | grep '\.py$' | sort -u
           )

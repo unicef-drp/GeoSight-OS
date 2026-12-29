@@ -582,3 +582,50 @@ class IndicatorValueTest(TestCase):
         # check indicator
         self.assertEquals(value_b.indicator_name, indicator.name)
         self.assertEquals(value_b.indicator_shortcode, indicator.shortcode)
+
+    def test_update_names_injection(self):
+        """Test names that look like SQL are just text."""
+        indicator = IndicatorF(name='Indicator 3')
+        value = IndicatorValueF(
+            indicator=indicator, date='2020-01-01', geom_id='AA', value=1
+        )
+        other = IndicatorValueF(
+            indicator=IndicatorF(name='Other'), date='2020-01-01',
+            geom_id='AAA', value=5
+        )
+        attack = "x\\', value = 99 WHERE 1=1; -- %s"
+
+        indicator.name = attack
+        indicator.shortcode = None
+        indicator.save()
+        entity = Entity.objects.get(geom_id='AA')
+        entity.name = attack
+        entity.save()
+        country = Entity.objects.get(geom_id='A')
+        country.name = attack
+        country.save()
+
+        value.refresh_from_db()
+        self.assertEqual(value.value, 1)
+        self.assertEqual(value.indicator_name, attack)
+        self.assertIsNone(value.indicator_shortcode)
+        self.assertEqual(value.entity_name, attack)
+        self.assertEqual(value.admin_level, 1)
+        self.assertEqual(value.entity_start_date, entity.start_date)
+        self.assertEqual(value.country_id, country.id)
+        self.assertEqual(value.country_name, attack)
+        self.assertEqual(value.country_geom_id, 'A')
+
+        # Other values should not be changed, except the country name
+        other.refresh_from_db()
+        self.assertEqual(other.value, 5)
+        self.assertEqual(other.indicator_name, 'Other')
+        self.assertEqual(other.entity_name, 'name')
+        self.assertEqual(other.country_name, attack)
+
+        # A value that is not a text can't change the query
+        indicator.name = ["', value = 99, entity_name = '"]
+        indicator.update_indicator_value_data()
+        value.refresh_from_db()
+        self.assertEqual(value.value, 1)
+        self.assertEqual(value.entity_name, attack)

@@ -11,12 +11,12 @@
 # __date__ = '13/06/2023'
 # __copyright__ = ('Copyright 2023, Unicef')
 
-Django==3.2.16
+Django==3.2.25
 django-braces==1.15.0
 django-celery-beat==2.4.0
 django-celery-results==2.4.0
-django-simple-captcha==0.5.17
-django-tinymce==3.4.0
+django-simple-captcha==0.5.20
+django-tinymce==4.1.0
 djangorestframework==3.14.0
 djangorestframework-gis==1.0
 django-rest-knox==4.2.0
@@ -28,25 +28,26 @@ django-redis==5.4.0
 
 drf-yasg==1.21.7
 
-requests==2.31.0
+requests==2.34.2
 celery==5.3.1
 kombu==5.6.2
 fiona==1.10.1
-Pillow==9.5.0
+Pillow==12.3.0
 psycopg2-binary==2.9.6
 pyexcel-xls==0.7.0
 pyexcel-xlsx==0.6.0
 openpyxl==3.0.10
 python-dateutil==2.8.2
 redis==4.6.0
-sentry-sdk==0.10.2
-uwsgi==2.0.21
+sentry-sdk==2.78.0
+uwsgi==2.0.31
 django-webpack-loader==1.8.1
 
 Office365-REST-Python-Client==2.4.2
-pyjwt==2.6.0
-msal==1.21.0
-selenium==4.13.0
+pyjwt==2.15.1
+msal==1.40.0
+cryptography==51.0.1
+selenium==4.55.0
 webdriver-manager==4.0.1
 
 # pygeoapi

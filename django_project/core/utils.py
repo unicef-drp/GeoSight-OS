@@ -150,7 +150,7 @@ def create_superuser(
             admin_email,
         )
         superuser.set_password(admin_password)
-        print(f'superuser successfully created with password {admin_password}')
+        print('superuser successfully created')
 
         # TODO: Send email to user for password to responder_email of Tenant
     superuser.save()
@@ -220,28 +220,6 @@ class temp_disconnect_signal(object):
             receiver=self.receiver,
             sender=self.sender
         )
-
-
-def pg_value(value, attr=None):
-    """Format a value as a PostgreSQL-safe string literal or NULL.
-
-    :param value: The value to format.
-    :type value: any
-    :param attr: Optional attribute name to extract from ``value`` before
-        formatting.
-    :type attr: str or None
-    :returns: A single-quoted, escaped string literal, or ``'NULL'`` if
-        ``value`` is falsy.
-    :rtype: str
-    """
-    set_value = value
-    if attr and value:
-        set_value = getattr(value, attr)
-    try:
-        set_value = set_value.replace("'", "''")
-    except Exception:
-        pass
-    return f"'{set_value}'" if value else "NULL"
 
 
 def compress_text(text):

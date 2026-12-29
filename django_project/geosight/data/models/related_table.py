@@ -306,7 +306,7 @@ class RelatedTable(
         geo_field = literal(geo_field)
         if geo_type.lower() == 'ucode':
             return (
-                f"select {select} "
+                f"select {select} "  # nosec B608
                 f"  from geosight_data_relatedtablerow as row "
                 f"LEFT JOIN geosight_georepo_entity as entity "
                 f"  ON data ->> {geo_field}::text=entity.geom_id::text "
@@ -323,7 +323,7 @@ class RelatedTable(
         else:
             geo_type = literal(geo_type.lower())
             return (
-                f"select {select} "
+                f"select {select} "  # nosec B608
                 f"from geosight_data_relatedtablerow as row "
                 f"LEFT JOIN geosight_georepo_entitycode as entity_code "
                 f"ON data ->> {geo_field}::text=entity_code.code::text "

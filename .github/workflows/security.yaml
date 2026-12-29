@@ -1,0 +1,115 @@
+# GeoSight is UNICEF's geospatial web-based business intelligence platform.
+#
+# Contact : geosight-no-reply@unicef.org
+#
+# .. note:: This program is free software; you can redistribute it and/or modify
+#     it under the terms of the GNU Affero General Public License as published by
+#     the Free Software Foundation; either version 3 of the License, or
+#     (at your option) any later version.
+#
+# __author__ = 'irwan@kartoza.com'
+# __date__ = '29/12/2026'
+# __copyright__ = ('Copyright 2026, Unicef')
+
+name: Security
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    name: Dangerous Python Code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+      - name: Install bandit
+        run: pip install bandit==1.9.4
+      # B102 exec, B307 eval, B602 and B605 shell, B501 no certificate check,
+      # B506 unsafe yaml, B608, B610 and B611 SQL injection
+      - name: Run bandit
+        run: >
+          bandit -r django_project -q
+          -t B102,B307,B501,B506,B602,B605,B608,B610,B611
+          -x '*/tests/*,*/migrations/*,*/node_modules/*'
+
+  new_dependencies:
+    name: New Vulnerable Packages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+      - name: Review dependencies
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          # TEMPORARY, remove these after upgrading to python 3.11,
+          # django 5.2 and pillow 13.
+          # The first 4 are django, the others are pillow.
+          allow-ghsas: >-
+            GHSA-frmv-pr5f-9mcr, GHSA-6w2r-r2m5-xq5w,
+            GHSA-qw25-v68c-qjf3, GHSA-wvqv-fj8w-qmhm,
+            GHSA-22hg-r758-rrw9, GHSA-27h8-gf7j-v5hc, GHSA-332p-7hrc-92wf,
+            GHSA-3j72-p6qg-6xp7, GHSA-58r4-6rv3-gfh8, GHSA-5x8w-8jj5-q52h,
+            GHSA-5xm2-6676-qcp9, GHSA-65qm-jvmh-6pqg, GHSA-78g4-xqwv-q3g8,
+            GHSA-7mwm-ghpf-9vrm, GHSA-8g5g-8vmr-9782, GHSA-9v9v-9qvf-h2hj,
+            GHSA-c6hw-5grf-ff96, GHSA-cp9v-662q-vvx9, GHSA-f2g6-542v-9j58,
+            GHSA-g4qv-2jxx-769h, GHSA-g7cr-3p24-7wf7, GHSA-g842-9rc4-69pw,
+            GHSA-gg2r-wvfm-q9rx, GHSA-j4m9-6w36-pw47, GHSA-jg86-v3jv-hrpm,
+            GHSA-mrfp-p49p-3hf2, GHSA-p4wg-p73j-c528, GHSA-pchr-8j38-3x4p,
+            GHSA-q45j-58j2-45rg, GHSA-v9pv-5gc8-w2m6, GHSA-w889-685w-c8fh,
+            GHSA-xcvg-w56q-r89m, GHSA-xvh5-g6gv-559v
+
+  dependencies:
+    name: Vulnerable Packages Report
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Python packages
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          pip install pip-audit==2.10.1
+          # pip-audit just supports the pinned packages
+          grep -E '^[A-Za-z0-9._-]+(\[[^]]*\])?==' deployment/docker/requirements.txt > /tmp/requirements.txt
+          echo '## Python packages' >> "$GITHUB_STEP_SUMMARY"
+          pip-audit -r /tmp/requirements.txt --no-deps --disable-pip --desc off -f markdown | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Frontend packages
+        if: always()
+        continue-on-error: true
+        shell: bash
+        working-directory: django_project/frontend
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          {
+            echo '## Frontend packages'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          code=0
+          npm audit --omit=dev | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit $code

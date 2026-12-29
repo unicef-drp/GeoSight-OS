@@ -37,23 +37,38 @@ class CheckDjangoMachineInfo(APIView):
     ]
 
     def check_storage(self):
-        """Check the storage."""
+        """Check the storage.
+
+        :return: The storage usage.
+        :rtype: str
+        """
+        # The command is constant, there is no input from user
         cmd = ['du -shc /* | sort -h']
         bytes_arr = subprocess.check_output(
             cmd,
-            shell=True,
+            shell=True,  # nosec B602
             stderr=subprocess.DEVNULL
         )
         return bytes_arr.decode('utf-8')
 
     def check_memory(self):
-        """Check the memory."""
+        """Check the memory.
+
+        :return: The memory usage.
+        :rtype: str
+        """
         cmd = ['free', '-m']
         bytes_arr = subprocess.check_output(cmd)
         return bytes_arr.decode('utf-8')
 
-    def get(self, request, *args, **kwargs):
-        """Get machine information."""
+    def get(self, request, *args, **kwargs):  # noqa: DOC101,DOC103
+        """Get machine information.
+
+        :param request: The HTTP request.
+        :type request: rest_framework.request.Request
+        :return: The machine information.
+        :rtype: rest_framework.response.Response
+        """
         try:
             machine = MachineInfo.objects.create(
                 source='django',

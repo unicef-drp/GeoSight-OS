@@ -20,6 +20,7 @@ from .functions import *
 from .related_table import *
 from .schedule import *
 from .sharepoint import *
+from .sql_injection import *
 from .utilities import *
 from .vector_context_layer import *
 from .log_api import *

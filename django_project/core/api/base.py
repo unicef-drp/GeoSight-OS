@@ -15,8 +15,11 @@ __date__ = '12/07/2023'
 __copyright__ = ('Copyright 2023, Unicef')
 
 from datetime import datetime
+from functools import lru_cache
 
+from django.apps import apps
 from django.contrib.auth import get_user_model
+from django.contrib.gis.db.models.fields import BaseSpatialField
 from django.core.exceptions import (
     FieldError, ValidationError, SuspiciousOperation
 )
@@ -28,6 +31,21 @@ from geosight.data.models.dashboard import (
 from geosight.georepo.models.reference_layer import ReferenceLayerView
 
 User = get_user_model()
+
+
+@lru_cache(maxsize=None)
+def spatial_field_names():
+    """
+    Return names of all spatial fields.
+
+    :return: Names of the spatial fields.
+    :rtype: frozenset[str]
+    """
+    return frozenset(
+        field.name for model in apps.get_models()
+        for field in model._meta.get_fields()
+        if isinstance(field, BaseSpatialField)
+    )
 
 
 class FilteredAPI(object):
@@ -66,13 +84,19 @@ class FilteredAPI(object):
     @staticmethod
     def _validate_orm_param(param):
         """
-        Block sensitive fields from being used in query parameters.
+        Block unsafe fields from being used in query parameters.
 
         :param param: The query parameter to validate.
         :type param: str
         :raises SuspiciousOperation:
-            If the parameter contains a blocked keyword.
+            If the parameter is not allowed.
         """
+        names = param.lstrip('-').split('__')
+        if names[0].startswith('_') or spatial_field_names() & set(names):
+            raise SuspiciousOperation(
+                f'Filtering on field is not allowed: {param}'
+            )
+
         lowered = param.lower()
         for keyword in FilteredAPI.BLOCKED_PARAM_KEYWORDS:
             if keyword in lowered:

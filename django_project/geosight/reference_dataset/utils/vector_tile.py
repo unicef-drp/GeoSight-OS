@@ -22,7 +22,19 @@ from geosight.reference_dataset.models.reference_dataset import (
 
 
 def querying_vector_tile(view: ReferenceDataset, z: int, x: int, y: int):
-    """Return vector tile for all entities of view."""
+    """Return vector tile for all entities of view.
+
+    :param view: The reference dataset.
+    :type view: ReferenceDataset
+    :param z: Zoom of the tile.
+    :type z: int
+    :param x: Column of the tile.
+    :type x: int
+    :param y: Row of the tile.
+    :type y: int
+    :return: The vector tiles.
+    :rtype: list[bytes]
+    """
     sql = f"""
         WITH mvtgeom AS
         (
@@ -49,7 +61,7 @@ def querying_vector_tile(view: ReferenceDataset, z: int, x: int, y: int):
            GROUP BY level
         )
         SELECT string_agg(mvt, '') from tiles;
-    """
+    """  # nosec B608
 
     tiles = []
     # Raw query it

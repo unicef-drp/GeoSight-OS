@@ -167,9 +167,8 @@ class GeorepoUrl:
         """
         Initialise the URL builder with optional credential overrides.
 
-        If ``api_key`` is not provided the credentials are read from
-        :class:`~core.models.preferences.SitePreferences` according to the
-        ``georepo_using_user_api_key`` flag.
+        If ``api_key`` is not provided, the public (level 1) credentials of
+        :class:`~core.models.preferences.SitePreferences` are used.
 
         :param api_key: GeoRepo API token to use instead of the site default.
         :type api_key: str
@@ -188,12 +187,8 @@ class GeorepoUrl:
         self.georepo_api_key = api_key
         self.georepo_api_key_email = api_key_email
         if not self.georepo_api_key:
-            if pref.georepo_using_user_api_key:
-                self.georepo_api_key = pref.georepo_api_key_level_1_val
-                self.georepo_api_key_email = pref.georepo_api_key_level_1_email
-            else:
-                self.georepo_api_key = pref.georepo_api_key_level_4_val
-                self.georepo_api_key_email = pref.georepo_api_key_level_4_email
+            self.georepo_api_key = pref.georepo_api_key_level_1_val
+            self.georepo_api_key_email = pref.georepo_api_key_level_1_email
 
         if self.georepo_api_key == pref.georepo_api_key_level_4_val:
             self.api_key_is_public = False

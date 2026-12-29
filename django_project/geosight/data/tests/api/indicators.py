@@ -15,6 +15,7 @@ __date__ = '13/06/2023'
 __copyright__ = ('Copyright 2023, Unicef')
 
 import copy
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.urls import reverse
@@ -169,3 +170,53 @@ class IndicatorListApiTest(BasePermissionTest.TestCase):
         self.assertEqual(len(data), 1)
         self.assertEqual(data[0]['name'], 'Example A')
         self.assertEqual(data[0]['name_score'], 1)
+
+    def test_similarity_api_with_quote(self):
+        """Test similarity API with quote and percent in the input."""
+        name = "Children's health 100%"
+        Indicator.objects.create(name=name, description="It's 50%")
+        response = self.assertRequestPostView(
+            reverse('indicator-search-similarity-api'), 200,
+            {"name": name, "description": "It's 50%"}, self.admin
+        )
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]['name'], name)
+        self.assertEqual(response.data[0]['name_score'], 1)
+        self.assertEqual(response.data[0]['description_score'], 1)
+
+    def test_similarity_api_sql_injection(self):
+        """Test similarity API does not execute SQL from the input."""
+        url = reverse('indicator-search-similarity-api')
+        select = (
+            "id, name, description from geosight_data_indicator "
+            "UNION SELECT 1, 1, 1, 'injected', 'injected') as q -- "
+        )
+        payloads = [
+            {
+                "name": "zzz",
+                "description": f"zzz') as description_score, {select}"
+            },
+            {
+                "name": (
+                    f"zzz') as name_score, 1 as description_score, {select}"
+                )
+            },
+        ]
+        for payload in payloads:
+            response = self.assertRequestPostView(
+                url, 200, payload, self.viewer
+            )
+            self.assertNotIn(
+                'injected', [row['name'] for row in response.data]
+            )
+
+    def test_similarity_api_hide_error(self):
+        """Test similarity API does not return the raw error."""
+        with patch.object(
+                Indicator, 'search', side_effect=Exception('raw db error')
+        ):
+            response = self.assertRequestPostView(
+                reverse('indicator-search-similarity-api'), 400,
+                {"name": "indicator"}, self.admin
+            )
+        self.assertNotIn('raw db error', response.content.decode())
