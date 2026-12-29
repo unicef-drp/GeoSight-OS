@@ -68,21 +68,17 @@ class GroupViewSet(
         Get the permission instances based on the current action.
 
         Returns a list of permission classes depending on the action.
-        - Admin-only actions:
-            'create', 'destroy', 'update', 'retrieve',
-            'partial_update', 'user_batch'
-        - All other actions: contributor-level permissions
+        - 'list': contributor-level permissions
+        - Everything else: admin only. This includes the bulk DELETE on the
+          list url, for which the router sets no action (None).
 
         :return: A list of instantiated permission classes
         :rtype: list
         """
-        if self.action in [
-            'create', 'destroy', 'update', 'retrieve', 'partial_update',
-            'user_batch'
-        ]:
-            permission_classes = [AdminAuthenticationPermission]
-        else:
+        if self.action == 'list':
             permission_classes = [RoleContributorAuthenticationPermission]
+        else:
+            permission_classes = [AdminAuthenticationPermission]
         return [permission() for permission in permission_classes]
 
     @swagger_auto_schema(

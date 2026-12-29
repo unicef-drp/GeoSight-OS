@@ -15,6 +15,7 @@ __date__ = '13/06/2023'
 __copyright__ = ('Copyright 2023, Unicef')
 
 import json
+import logging
 
 from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404
@@ -31,6 +32,8 @@ from geosight.georepo.models.reference_layer import ReferenceLayerView
 from geosight.permission.access import (
     read_permission_resource, delete_permission_resource
 )
+
+logger = logging.getLogger(__name__)
 
 
 class IndicatorListAPI(APIView):
@@ -154,5 +157,6 @@ class SearchSimilarityIndicatorAPI(APIView):
                     description=data.get('description', '')
                 )
             )
-        except Exception as e:
-            return HttpResponseBadRequest(f'{e}')
+        except Exception:
+            logger.exception('Indicator similarity search failed')
+            return HttpResponseBadRequest('Failed to search indicators.')

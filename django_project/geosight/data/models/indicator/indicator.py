@@ -560,10 +560,10 @@ class Indicator(
             with connection.cursor() as cursor:
                 cursor.execute('CREATE EXTENSION IF NOT EXISTS pg_trgm;')
             query = (
-                f"select strict_word_similarity(name, '{name}') as name_score,"
-                f"strict_word_similarity(description, '{description}') "
-                f"as description_score,"
-                f"id, name, description from geosight_data_indicator"
+                "select strict_word_similarity(name, %s) as name_score,"
+                "strict_word_similarity(description, %s) "
+                "as description_score,"
+                "id, name, description from geosight_data_indicator"
             )
             return [
                 {
@@ -576,7 +576,8 @@ class Indicator(
                 for row in Indicator.objects.raw(
                     f'SELECT * from ({query}) as q '
                     f'WHERE name_score >= 0.5 OR description_score >= 0.3 '
-                    f'ORDER BY name_score DESC, description_score DESC'
+                    f'ORDER BY name_score DESC, description_score DESC',
+                    [name, description]
                 )
 
             ]

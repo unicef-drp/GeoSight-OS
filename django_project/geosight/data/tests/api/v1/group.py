@@ -18,6 +18,7 @@ import csv
 import urllib.parse
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.test.client import MULTIPART_CONTENT
 from django.urls import reverse
 
@@ -248,6 +249,19 @@ class GroupPermissionTest(BasePermissionTest.TestCase):
             ids.append(result['id'])
         for _id in created_ids:
             self.assertFalse(_id in ids)
+
+    def test_delete_api_non_admin_denied(self):
+        """Test bulk DELETE API is just for admin."""
+        url = reverse('groups-list')
+        ids = [self.resource_1.id, self.group.id]
+        self.assertRequestDeleteView(url, 403, data={'ids': ids})
+        for user in [self.viewer, self.contributor, self.creator]:
+            self.assertRequestDeleteView(
+                url, 403, user=user, data={'ids': ids}
+            )
+        self.assertEqual(
+            Group.objects.filter(id__in=ids).count(), len(ids)
+        )
 
     def test_batch_update_member(self):
         """Test get API."""
