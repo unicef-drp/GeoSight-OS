@@ -34,18 +34,23 @@ def clean_value(value):
     return value
 
 
+def get_nested(data, keys: list):
+    """Return the nested value of data by the list of keys."""
+    for key in keys:
+        data = data[key]
+    return data
+
+
 def get_data_from_record(
         key: str, record: dict, data_type=str, required=False
 ):
     """Return data from record."""
     key = key.strip()
-    original_key = f'["{key}"]'
-    split_keys = ''.join([f'["{_key}"]' for _key in key.split('.')])
 
     values = []
-    for checked_key in [original_key, split_keys]:
+    for keys in [[key], key.split('.')]:
         try:
-            values.append(eval(f'record{checked_key}'))
+            values.append(get_nested(record, keys))
         except (TypeError, KeyError):
             values.append(KeyError)
 

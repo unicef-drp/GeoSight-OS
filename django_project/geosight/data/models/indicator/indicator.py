@@ -446,39 +446,6 @@ class Indicator(
             query = query.filter(entity_id__in=entities_id)
         return query
 
-    def rule_by_value(self, value, rule_set=None):
-        """
-        Return the indicator rule that matches a given value.
-
-        :param value: The value to evaluate against rules.
-        :type value: any
-        :param rule_set:
-            Optional set of rules to evaluate. Defaults to all rules.
-        :type rule_set: QuerySet, optional
-        :return: Matching indicator rule or None if no match.
-        :rtype: IndicatorRule or None
-        """
-        if not rule_set:
-            rule_set = self.indicatorrule_set.all()
-        if value is not None:
-            # check the rule
-            for indicator_rule in rule_set:
-                try:
-                    if indicator_rule.rule and eval(
-                            indicator_rule.rule.replace(
-                                'x', f'{value}').lower()
-                    ):
-                        return indicator_rule
-                except (NameError, SyntaxError):
-                    pass
-            # This is empty one, use the other data
-            return rule_set.filter(
-                active=True
-            ).filter(
-                rule__icontains='other data'
-            ).first()
-        return None
-
     def values(
             self, date_data: date = None, min_date_data: date = None,
             reference_layer=None, admin_level: int = None,

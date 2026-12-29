@@ -21,7 +21,7 @@ import requests
 
 from geosight.importer.attribute import ImporterAttribute
 from geosight.importer.exception import ImporterError
-from geosight.importer.utilities import get_data_from_record
+from geosight.importer.utilities import get_data_from_record, get_nested
 
 
 class BaseAPIImporter(ABC):
@@ -46,10 +46,9 @@ class BaseAPIImporter(ABC):
             )
         ]
 
-    def eval_json(self, json, key) -> List:
-        """Evaluate json."""
-        key = 'json' + ''.join([f'["{_key}"]' for _key in key.split('.')])
-        return eval(key)
+    def get_json_value(self, json, key) -> List:
+        """Return value of json by the dotted key."""
+        return get_nested(json, key.split('.'))
 
     def get_records(self) -> List:
         """Get records form upload session.
@@ -69,7 +68,7 @@ class BaseAPIImporter(ABC):
             response.raise_for_status()
             json = response.json()
             try:
-                records = self.eval_json(json, key_feature_list)
+                records = self.get_json_value(json, key_feature_list)
                 for record in records:
                     for key, value in self.mapping.items():
                         try:
