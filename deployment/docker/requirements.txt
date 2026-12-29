@@ -52,7 +52,7 @@ webdriver-manager==4.0.1
 
 # pygeoapi
 pygeoapi==0.21.0
-jsonpatch==1.33
+jsonpatch==1.49
 git+https://github.com/kartoza/CloudNativeGIS.git@0.1.2
 
 # FEATURE: Multi tenant
