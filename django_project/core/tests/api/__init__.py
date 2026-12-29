@@ -16,4 +16,5 @@ __copyright__ = ('Copyright 2023, Unicef')
 
 from .api_key import *  # noqa
 from .maintenance import *  # noqa
+from .proxy import *  # noqa
 from .site_preferences import *  # noqa

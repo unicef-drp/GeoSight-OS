@@ -31,7 +31,6 @@ from core.api.access_request import (
 )
 from core.api.color import ColorPaletteListAPI
 from core.api.maintenance import MaintenanceAPI
-from core.api.proxy import ProxyView
 from core.api.refresh_materialized_view import RefreshMaterializedViewApi
 from core.api.sentry import trigger_error
 from core.api.user import UserApiKey, UserChangePassword
@@ -156,7 +155,6 @@ if settings.TENANTS_ENABLED:
 
 urlpatterns += (
     url(r'^tinymce/', include('tinymce.urls')),
-    url(r'^proxy', ProxyView.as_view(), name='proxy-view'),
     url(
         r'^api/example/',
         include('geosight.example.urls', namespace='geosight-example')
