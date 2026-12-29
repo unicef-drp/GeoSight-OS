@@ -20,7 +20,7 @@ django-tinymce==4.1.0
 djangorestframework==3.14.0
 djangorestframework-gis==1.0
 django-rest-knox==4.2.0
-drf-nested-routers==0.93.5
+drf-nested-routers==0.96.0
 
 # TODO: Upgrade django 4
 #  Remove this after migrate to Django 4
