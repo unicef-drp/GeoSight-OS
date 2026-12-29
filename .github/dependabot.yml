@@ -19,7 +19,7 @@
 version: 2
 updates:
 - package-ecosystem: pip
-  directory: "deployment"
+  directory: "/deployment/docker"
   schedule:
       interval: "daily"
   labels:

@@ -25,7 +25,6 @@ from django.dispatch import receiver
 from django.utils import timezone
 from django.utils.translation import ugettext_lazy as _
 
-from core.utils import pg_value
 from geosight.georepo.models.reference_layer import ReferenceLayerView
 from geosight.georepo.request import (
     GeorepoRequest, GeorepoEntityDoesNotExist, GeorepoRequestError
@@ -37,11 +36,21 @@ class Manager(models.Manager):
     """Manager for Entity."""
 
     def countries(self):
-        """Return the queryset."""
+        """Return the queryset of countries.
+
+        :return: Entities that are country.
+        :rtype: django.db.models.QuerySet
+        """
         return super().get_queryset().filter(admin_level=admin_level_country)
 
     def by_countries(self, countries):
-        """Return the queryset by countries."""
+        """Return the queryset by countries.
+
+        :param countries: Countries or ids of the countries.
+        :type countries: list
+        :return: The countries and entities inside them.
+        :rtype: django.db.models.QuerySet
+        """
         return super().get_queryset().filter(
             Q(country__in=countries) | Q(id__in=countries)
         )
@@ -130,7 +139,11 @@ class Entity(models.Model):
         ]
 
     def __str__(self):
-        """Return entity name."""
+        """Return geom id of the entity.
+
+        :return: The geom id.
+        :rtype: str
+        """
         return self.geom_id
 
     @staticmethod
@@ -146,7 +159,34 @@ class Entity(models.Model):
             date_time=timezone.now(),
             auto_fetch: bool = True
     ):
-        """Return ucode for the code."""
+        """Return entity by its code.
+
+        If the entity does not exist, it is fetched from GeoRepo.
+
+        :param original_id_type: Type of the code, e.g. ``ucode``.
+        :type original_id_type: str
+        :param original_id: The code of the entity.
+        :type original_id: str
+        :param reference_layer: Reference layer of the entity.
+        :type reference_layer: ReferenceLayerView
+        :param country_id: Id of the country, it is not used.
+        :type country_id: int
+        :param admin_level: Admin level that the entity should have.
+        :type admin_level: int
+        :param date_time: Time when the entity is valid.
+        :type date_time: datetime or float
+        :param auto_fetch: Fetch from GeoRepo if it does not exist.
+        :type auto_fetch: bool
+        :return: The entity.
+        :rtype: Entity
+        :raises GeorepoRequestError: If the date time is empty.
+        :raises EntityCode.DoesNotExist:
+            If the code is not found, it is handled by this function.
+        :raises Entity.DoesNotExist:
+            If the ucode is not found, it is handled by this function.
+        :raises GeorepoEntityDoesNotExist:
+            If the entity does not exist or the admin level is different.
+        """
         if not date_time:
             raise GeorepoRequestError('Date time is empty.')
         try:
@@ -219,7 +259,17 @@ class Entity(models.Model):
 
     @staticmethod
     def check_country(obj, admin_level, parents, reference_layer):
-        """Check country."""
+        """Assign country to the entity if it does not have one.
+
+        :param obj: The entity.
+        :type obj: Entity
+        :param admin_level: Admin level of the entity.
+        :type admin_level: int
+        :param parents: Ucodes of the parents, the last one is the country.
+        :type parents: list[str]
+        :param reference_layer: Reference layer of the entity.
+        :type reference_layer: ReferenceLayerView
+        """
         if admin_level != admin_level_country and not obj.country:
             try:
                 parent_ucode = parents[-1]
@@ -244,7 +294,27 @@ class Entity(models.Model):
             end_date=None,
             parents=None
     ):
-        """Get or create of entity."""
+        """Get or create of entity.
+
+        :param reference_layer: Reference layer of the entity.
+        :type reference_layer: ReferenceLayerView
+        :param geom_id: Ucode of the entity.
+        :type geom_id: str
+        :param name: Name of the entity.
+        :type name: str
+        :param admin_level: Admin level of the entity.
+        :type admin_level: int
+        :param concept_uuid: Concept uuid of the entity.
+        :type concept_uuid: str
+        :param start_date: Time when the entity starts to be valid.
+        :type start_date: datetime or str
+        :param end_date: Time when the entity ends to be valid.
+        :type end_date: datetime or str
+        :param parents: Ucodes of the parents.
+        :type parents: list[str]
+        :return: The entity and whether it is created.
+        :rtype: tuple[Entity, bool]
+        """
         from geosight.georepo.models.reference_layer_entity import (
             ReferenceLayerViewEntity
         )
@@ -331,7 +401,11 @@ class Entity(models.Model):
 
     @staticmethod
     def assign_country(step=1000000):
-        """Assign country to entity."""
+        """Assign country to entity.
+
+        :param step: Number of ids that are updated by one query.
+        :type step: int
+        """
         query = """
             UPDATE geosight_georepo_entity AS entity
             SET country_id = parent.id
@@ -356,54 +430,53 @@ class Entity(models.Model):
 
     def update_indicator_value_data(self):
         """Update entity data in indicator value."""
-        start_date = pg_value(self.start_date)
-        end_date = pg_value(self.end_date)
-        concept_uuid = pg_value(self.concept_uuid)
-
-        # For country
-        entity_name = pg_value(self.name)
-        if self.is_country:
-            country_id = self.id
-            country_name = pg_value(self.name)
-            country_geom_id = pg_value(self.geom_id)
-        else:
-            country_id = pg_value(self.country, 'id')
-            country_name = pg_value(self.country, 'name')
-            country_geom_id = pg_value(self.country, 'geom_id')
-
-        query = f"""
+        country = self if self.is_country else self.country
+        query = """
             UPDATE geosight_data_indicatorvalue
             SET
-                entity_name = {entity_name},
-                admin_level = {self.admin_level},
-                concept_uuid = {concept_uuid},
-                entity_start_date = {start_date},
-                entity_end_date = {end_date},
-                country_id = {country_id},
-                country_name = {country_name},
-                country_geom_id = {country_geom_id}
+                entity_name = %s,
+                admin_level = %s,
+                concept_uuid = %s,
+                entity_start_date = %s,
+                entity_end_date = %s,
+                country_id = %s,
+                country_name = %s,
+                country_geom_id = %s
             WHERE
-                entity_id = {self.id}
+                entity_id = %s
         """
         with connection.cursor() as cursor:
-            cursor.execute(query)
+            cursor.execute(
+                query,
+                [
+                    self.name or None,
+                    self.admin_level,
+                    self.concept_uuid or None,
+                    self.start_date or None,
+                    self.end_date or None,
+                    country.id if country else None,
+                    (country.name or None) if country else None,
+                    (country.geom_id or None) if country else None,
+                    self.id
+                ]
+            )
 
     def update_parent_of_indicator_value_data(self):
         """Update entity data in indicator value."""
         # For country
         if self.is_country:
-            country_name = pg_value(self.name)
-            country_geom_id = pg_value(self.geom_id)
-            query = f"""
+            query = """
                 UPDATE geosight_data_indicatorvalue
                 SET
-                    country_name = {country_name},
-                    country_geom_id = {country_geom_id}
+                    country_name = %s,
+                    country_geom_id = %s
                 WHERE
-                    country_id = {self.id}
+                    country_id = %s
             """
             with connection.cursor() as cursor:
-                cursor.execute(query)
+                cursor.execute(
+                    query, [self.name or None, self.geom_id or None, self.id]
+                )
 
     def create_reference_layer_view_entity(self):
         """Create link between reference and entity."""
@@ -435,7 +508,15 @@ class EntityCode(models.Model):
 
 @receiver(pre_save, sender=Entity)
 def update_indicator_value_data(sender, instance, **kwargs):
-    """Update indicator value data when entity changed."""
+    """Update indicator value data when entity changed.
+
+    :param sender: The model class.
+    :type sender: type
+    :param instance: The entity that is saved.
+    :type instance: Entity
+    :param **kwargs: Other arguments of the signal.
+    :type **kwargs: dict
+    """
     if not instance._state.adding:
         try:
             old_instance = sender.objects.get(pk=instance.pk)
@@ -459,7 +540,17 @@ def update_indicator_value_data(sender, instance, **kwargs):
 
 @receiver(post_save, sender=Entity)
 def assign_entity_to_view(sender, instance: Entity, created, **kwargs):
-    """Assign entity to view relationship."""
+    """Assign entity to view relationship.
+
+    :param sender: The model class.
+    :type sender: type
+    :param instance: The entity that is saved.
+    :type instance: Entity
+    :param created: Whether the entity is created.
+    :type created: bool
+    :param **kwargs: Other arguments of the signal.
+    :type **kwargs: dict
+    """
     # Get the country
     if instance.admin_level != admin_level_country and not instance.country:
         try:

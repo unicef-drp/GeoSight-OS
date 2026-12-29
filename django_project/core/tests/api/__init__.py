@@ -18,3 +18,4 @@ from .api_key import *  # noqa
 from .maintenance import *  # noqa
 from .proxy import *  # noqa
 from .site_preferences import *  # noqa
+from .filter import *  # noqa

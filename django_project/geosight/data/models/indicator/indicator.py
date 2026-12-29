@@ -25,7 +25,6 @@ from django.dispatch import receiver
 from core.models.general import (
     AbstractTerm, AbstractSource, AbstractEditData, AbstractVersionData
 )
-from core.utils import pg_value
 from geosight.data.models.code import CodeList
 from geosight.data.models.indicator.indicator_type import (
     IndicatorType, IndicatorTypeChoices
@@ -541,7 +540,7 @@ class Indicator(
                     'description_score': row.description_score,
                 }
                 for row in Indicator.objects.raw(
-                    f'SELECT * from ({query}) as q '
+                    f'SELECT * from ({query}) as q '  # nosec B608
                     f'WHERE name_score >= 0.5 OR description_score >= 0.3 '
                     f'ORDER BY name_score DESC, description_score DESC',
                     [name, description]
@@ -600,18 +599,18 @@ class Indicator(
 
     def update_indicator_value_data(self):
         """Update indicator data in indicator value."""
-        shortcode = pg_value(self.shortcode)
-        name = pg_value(self.name)
-        query = f"""
+        query = """
             UPDATE geosight_data_indicatorvalue
             SET
-                indicator_name = {name},
-                indicator_shortcode = {shortcode}
+                indicator_name = %s,
+                indicator_shortcode = %s
             WHERE
-                indicator_id = {self.id}
+                indicator_id = %s
         """
         with connection.cursor() as cursor:
-            cursor.execute(query)
+            cursor.execute(
+                query, [self.name or None, self.shortcode or None, self.id]
+            )
 
 
 @receiver(pre_save, sender=Indicator)
