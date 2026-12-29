@@ -30,15 +30,33 @@ class SitePreferencesSerializer(serializers.ModelSerializer):
     landing_page_banner = serializers.SerializerMethodField()
 
     def get_icon(self, obj: SitePreferences):
-        """Return icon."""
+        """Return icon.
+
+        :param obj: The site preferences.
+        :type obj: SitePreferences
+        :return: URL of the icon, or empty string if it is not set.
+        :rtype: str
+        """
         return obj.icon.url if obj.icon else ''
 
     def get_favicon(self, obj: SitePreferences):
-        """Return favicon."""
+        """Return favicon.
+
+        :param obj: The site preferences.
+        :type obj: SitePreferences
+        :return: URL of the favicon, or empty string if it is not set.
+        :rtype: str
+        """
         return obj.favicon.url if obj.favicon else ''
 
     def get_background_image(self, obj: SitePreferences):
-        """Return background_image."""
+        """Return background_image.
+
+        :param obj: The site preferences.
+        :type obj: SitePreferences
+        :return: URL of the background image, or empty string if it is not set.
+        :rtype: str
+        """
         count = obj.sitepreferencesimage_set.count()
         if not count:
             return ''
@@ -46,7 +64,13 @@ class SitePreferencesSerializer(serializers.ModelSerializer):
         return obj.sitepreferencesimage_set.all()[idx].image.url
 
     def get_landing_page_banner(self, obj: SitePreferences):
-        """Return landing page banner."""
+        """Return landing page banner.
+
+        :param obj: The site preferences.
+        :type obj: SitePreferences
+        :return: URL of the landing page banner, or empty string.
+        :rtype: str
+        """
         return obj.landing_page_banner.url if obj.landing_page_banner else ''
 
     class Meta:  # noqa: D106
@@ -56,4 +80,5 @@ class SitePreferencesSerializer(serializers.ModelSerializer):
             'georepo_api_key_level_1_email',
             'georepo_api_key_level_4',
             'georepo_api_key_level_4_email',
+            'machine_info_fetcher_config',
         )
