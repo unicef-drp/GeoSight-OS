@@ -31,8 +31,16 @@ class BaseAPIImporter(ABC):
     mapping = {}
 
     @staticmethod
-    def attributes_definition(**kwargs) -> List[ImporterAttribute]:
-        """Return attributes of the importer."""
+    def attributes_definition(  # noqa: DOC103
+            **kwargs
+    ) -> List[ImporterAttribute]:
+        """Return attributes of the importer.
+
+        :param kwargs: Optional keyword arguments.
+        :type kwargs: dict
+        :return: List of importer attribute definitions.
+        :rtype: list[ImporterAttribute]
+        """
         from geosight.importer.attribute import ImporterAttributeInputType
         return [
             ImporterAttribute(
@@ -47,13 +55,26 @@ class BaseAPIImporter(ABC):
         ]
 
     def get_json_value(self, json, key) -> List:
-        """Return value of json by the dotted key."""
+        """Return value of json by the dotted key.
+
+        :param json: The json to look up.
+        :type json: dict
+        :param key: Dotted path of the value.
+        :type key: str
+        :return: The value.
+        :rtype: list
+        """
         return get_nested(json, key.split('.'))
 
     def get_records(self) -> List:
         """Get records form upload session.
 
         Returning records and headers
+
+        :return: List of records.
+        :rtype: list
+        :raises ImporterError:
+            If a required attribute is missing or the request failed.
         """
         api_url = self.attributes.get('api_url', None)
         key_feature_list = self.attributes.get('key_feature_list', None)

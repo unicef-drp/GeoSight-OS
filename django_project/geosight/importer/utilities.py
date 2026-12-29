@@ -24,7 +24,13 @@ from geosight.importer.exception import ImporterError
 
 
 def clean_value(value):
-    """Clean value."""
+    """Clean value.
+
+    :param value: The value to be cleaned.
+    :type value: any
+    :return: Stripped value, or None if it is empty.
+    :rtype: any
+    """
     try:
         value = value.strip()
     except AttributeError:
@@ -35,7 +41,15 @@ def clean_value(value):
 
 
 def get_nested(data, keys: list):
-    """Return the nested value of data by the list of keys."""
+    """Return the nested value of data by the list of keys.
+
+    :param data: The data to look up.
+    :type data: dict
+    :param keys: The keys, from the outermost to the innermost.
+    :type keys: list
+    :return: The value.
+    :rtype: any
+    """
     for key in keys:
         data = data[key]
     return data
@@ -44,7 +58,20 @@ def get_nested(data, keys: list):
 def get_data_from_record(
         key: str, record: dict, data_type=str, required=False
 ):
-    """Return data from record."""
+    """Return data from record.
+
+    :param key: Column name, or dotted path of nested data.
+    :type key: str
+    :param record: The record to look up.
+    :type record: dict
+    :param data_type: Type of the data.
+    :type data_type: type
+    :param required: Raise an error if the key does not exist.
+    :type required: bool
+    :return: The value, or None if the key does not exist.
+    :rtype: any
+    :raises ImporterError: If the key is required and does not exist.
+    """
     key = key.strip()
 
     values = []
@@ -65,7 +92,16 @@ def get_data_from_record(
 
 
 def json_from_excel(content, sheet_name):
-    """Return json from excel."""
+    """Return json from excel.
+
+    :param content: Path or file of the excel.
+    :type content: any
+    :param sheet_name: Name of the sheet.
+    :type sheet_name: str
+    :return: List of rows, keyed by the header.
+    :rtype: list
+    :raises ImporterError: If the content is not excel.
+    """
     try:
         try:
             sheet = xlsx_get(content)
@@ -94,7 +130,13 @@ def json_from_excel(content, sheet_name):
 
 
 def date_from_timestamp(value) -> datetime:
-    """Return datetimne from timestamp."""
+    """Return datetime from timestamp.
+
+    :param value: Timestamp in seconds or milliseconds.
+    :type value: any
+    :return: The datetime, or None if it is not a timestamp.
+    :rtype: datetime
+    """
     try:
         digits = int(math.log10(value))
         if digits == 12:
