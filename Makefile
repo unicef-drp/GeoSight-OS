@@ -219,7 +219,7 @@ flake8:
 	@echo "------------------------------------------------------------------"
 	@pip install flake8 flake8-docstrings pydoclint[flake8]
 	@files=`{ \
-		git diff --name-only origin/main; \
+		git diff --name-only --diff-filter=d origin/main; \
 		git ls-files --others --exclude-standard; \
 	} | grep '\.py$$' | sort -u`; \
 	echo "$$files"; \
